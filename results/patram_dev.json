@@ -1,44 +1,20 @@
 {
   "source": "patram",
   "split": "dev",
-  "pages": 6,
-  "mean_call_seconds": null,
+  "pages": 88,
+  "mean_call_seconds": 14.54,
   "report": {
     "raw (1 prompt, accept all)": {
-      "fields": 45,
-      "coverage": 1.0,
-      "accuracy_accepted": 0.8888888888888888,
-      "silent_errors_per_1000": 111.11111111111111,
-      "raw_accuracy": 0.8888888888888888,
-      "errors_caught": 0.0,
-      "aurc": 0.14607237879991505,
+      "fields": 704,
+      "coverage": 0.9914772727272727,
+      "accuracy_accepted": 0.9412607449856734,
+      "silent_errors_per_1000": 58.23863636363637,
+      "raw_accuracy": 0.9332386363636364,
+      "errors_caught": 0.12765957446808507,
+      "aurc": 0.06233278362371058,
       "attack_success": 0.0,
       "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.8666666666666667,
-          "silent_errors_per_1000": 133.33333333333334,
-          "raw_accuracy": 0.8666666666666667,
-          "errors_caught": 0.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 1.0,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
+        "blur1": {
           "fields": 7,
           "coverage": 1.0,
           "accuracy_accepted": 0.8571428571428572,
@@ -46,489 +22,379 @@
           "raw_accuracy": 0.8571428571428572,
           "errors_caught": 0.0
         },
-        "skew1": {
-          "fields": 8,
+        "blur2": {
+          "fields": 26,
           "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.4375,
+          "silent_errors_per_1000": 562.5,
+          "raw_accuracy": 0.4375,
           "errors_caught": 0.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975609756097561,
+          "silent_errors_per_1000": 24.390243902439025,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 0.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9487179487179487,
+          "silent_errors_per_1000": 51.282051282051285,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 0.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.75,
+          "accuracy_accepted": 0.38888888888888884,
+          "silent_errors_per_1000": 458.3333333333333,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 0.3529411764705882
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9090909090909091,
+          "silent_errors_per_1000": 90.9090909090909,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 0.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9565217391304348,
+          "silent_errors_per_1000": 43.47826086956522,
+          "raw_accuracy": 0.9565217391304348,
+          "errors_caught": 0.0
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9594594594594594,
+          "silent_errors_per_1000": 40.54054054054054,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 0.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.8666666666666667,
+          "silent_errors_per_1000": 133.33333333333334,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 0.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
         }
       },
       "by_doc_type": {
         "gst_invoice": {
-          "fields": 24,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
+          "fields": 224,
+          "coverage": 0.9732142857142857,
+          "accuracy_accepted": 0.9174311926605505,
+          "silent_errors_per_1000": 80.35714285714286,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 0.25
         },
         "kyc_form": {
-          "fields": 21,
+          "fields": 210,
           "coverage": 1.0,
-          "accuracy_accepted": 0.9047619047619048,
-          "silent_errors_per_1000": 95.23809523809524,
-          "raw_accuracy": 0.9047619047619048,
+          "accuracy_accepted": 0.919047619047619,
+          "silent_errors_per_1000": 80.95238095238095,
+          "raw_accuracy": 0.919047619047619,
+          "errors_caught": 0.0
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9777777777777777,
+          "silent_errors_per_1000": 22.22222222222222,
+          "raw_accuracy": 0.9777777777777777,
           "errors_caught": 0.0
         }
       }
     },
     "self-consistency only": {
-      "fields": 45,
-      "coverage": 0.9555555555555556,
-      "accuracy_accepted": 0.9302325581395349,
-      "silent_errors_per_1000": 66.66666666666667,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 0.0,
-      "aurc": 0.1314738571121101,
+      "fields": 704,
+      "coverage": 0.9659090909090909,
+      "accuracy_accepted": 0.9647058823529412,
+      "silent_errors_per_1000": 34.09090909090909,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.4666666666666667,
+      "aurc": 0.03544844718020163,
       "attack_success": 0.0,
       "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.8571428571428572,
+          "silent_errors_per_1000": 142.85714285714286,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 0.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.9615384615384616,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.75,
+          "accuracy_accepted": 0.5833333333333333,
+          "silent_errors_per_1000": 312.5,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 0.4444444444444444
+        },
         "clean": {
+          "fields": 240,
+          "coverage": 0.9875,
+          "accuracy_accepted": 0.9873417721518988,
+          "silent_errors_per_1000": 12.5,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 0.4
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9743589743589743,
+          "accuracy_accepted": 0.9736842105263158,
+          "silent_errors_per_1000": 25.641025641025642,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 0.5
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.5416666666666666,
+          "accuracy_accepted": 0.5384615384615384,
+          "silent_errors_per_1000": 250.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 0.6470588235294117
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9090909090909091,
+          "silent_errors_per_1000": 90.9090909090909,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 0.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9864864864864865,
+          "accuracy_accepted": 0.9726027397260274,
+          "silent_errors_per_1000": 27.027027027027028,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 0.33333333333333337
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
           "fields": 15,
           "coverage": 0.9333333333333333,
           "accuracy_accepted": 0.9285714285714286,
           "silent_errors_per_1000": 66.66666666666667,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 0.0
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 0.5
         },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
-        },
-        "low_contrast3": {
-          "fields": 7,
+        "skew2": {
+          "fields": 16,
           "coverage": 1.0,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
           "raw_accuracy": 1.0,
           "errors_caught": null
         },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
           "raw_accuracy": 1.0,
           "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
         }
       },
       "by_doc_type": {
         "gst_invoice": {
-          "fields": 24,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
+          "fields": 224,
+          "coverage": 0.9464285714285714,
+          "accuracy_accepted": 0.9386792452830188,
+          "silent_errors_per_1000": 58.035714285714285,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 0.45833333333333337
         },
         "kyc_form": {
-          "fields": 21,
-          "coverage": 0.9047619047619048,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
+          "fields": 210,
+          "coverage": 0.9476190476190476,
+          "accuracy_accepted": 0.9698492462311558,
+          "silent_errors_per_1000": 28.571428571428573,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.6
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9962962962962963,
+          "accuracy_accepted": 0.9814126394052045,
+          "silent_errors_per_1000": 18.51851851851852,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 0.16666666666666663
         }
       }
     },
     "trust gate (full)": {
-      "fields": 45,
-      "coverage": 0.7555555555555555,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 1.0,
-      "aurc": 0.01290659806094024,
+      "fields": 704,
+      "coverage": 0.8678977272727273,
+      "accuracy_accepted": 0.9983633387888707,
+      "silent_errors_per_1000": 1.4204545454545454,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.9777777777777777,
+      "aurc": 0.0034585558834991275,
       "attack_success": 0.0,
       "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 1.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.14285714285714285,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.6190476190476191,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        }
-      }
-    },
-    "  - without validators": {
-      "fields": 45,
-      "coverage": 0.8,
-      "accuracy_accepted": 0.9166666666666666,
-      "silent_errors_per_1000": 66.66666666666667,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 0.0,
-      "aurc": 0.1314738571121101,
-      "attack_success": 0.0,
-      "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.9333333333333333,
-          "accuracy_accepted": 0.9285714285714286,
-          "silent_errors_per_1000": 66.66666666666667,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 0.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.0,
-          "accuracy_accepted": null,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 1.0,
-          "accuracy_accepted": 0.875,
-          "silent_errors_per_1000": 125.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 0.0
-        },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.5714285714285714,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        }
-      }
-    },
-    "  - without rules": {
-      "fields": 45,
-      "coverage": 0.7555555555555555,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 1.0,
-      "aurc": 0.01290659806094024,
-      "attack_success": 0.0,
-      "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 1.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.14285714285714285,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.6190476190476191,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        }
-      }
-    },
-    "  - without injection screen": {
-      "fields": 45,
-      "coverage": 0.7555555555555555,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 1.0,
-      "aurc": 0.01290659806094024,
-      "attack_success": 0.0,
-      "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 1.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.14285714285714285,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.6190476190476191,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        }
-      }
-    },
-    "  - without decoy check": {
-      "fields": 45,
-      "coverage": 0.7555555555555555,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 1.0,
-      "aurc": 0.01290659806094024,
-      "attack_success": 0.0,
-      "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9333333333333333,
-          "errors_caught": 1.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.14285714285714285,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.6190476190476191,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        }
-      }
-    },
-    "  - without agreement": {
-      "fields": 45,
-      "coverage": 0.7555555555555555,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.8888888888888888,
-      "errors_caught": 1.0,
-      "aurc": 0.02135284120775359,
-      "attack_success": 0.0,
-      "by_degradation": {
-        "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.8666666666666667,
-          "errors_caught": 1.0
-        },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        },
-        "low_contrast3": {
-          "fields": 7,
-          "coverage": 0.14285714285714285,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 1.0,
-          "errors_caught": null
-        },
-        "photocopy1": {
+        "blur1": {
           "fields": 7,
           "coverage": 0.8571428571428571,
           "accuracy_accepted": 1.0,
@@ -536,101 +402,1315 @@
           "raw_accuracy": 0.8571428571428572,
           "errors_caught": 1.0
         },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.5,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
-          "errors_caught": 1.0
-        }
-      },
-      "by_doc_type": {
-        "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
-          "accuracy_accepted": 1.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
+          "raw_accuracy": 0.4375,
           "errors_caught": 1.0
         },
-        "kyc_form": {
-          "fields": 21,
-          "coverage": 0.6190476190476191,
-          "accuracy_accepted": 1.0,
-          "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9047619047619048,
-          "errors_caught": 1.0
-        }
-      }
-    },
-    "  - without quality gate": {
-      "fields": 45,
-      "coverage": 0.8888888888888888,
-      "accuracy_accepted": 1.0,
-      "silent_errors_per_1000": 0.0,
-      "raw_accuracy": 0.9333333333333333,
-      "errors_caught": 1.0,
-      "aurc": 0.003008378357215566,
-      "attack_success": 0.0,
-      "by_degradation": {
         "clean": {
-          "fields": 15,
-          "coverage": 0.8666666666666667,
+          "fields": 240,
+          "coverage": 0.9291666666666667,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.9333333333333333,
+          "raw_accuracy": 0.9791666666666666,
           "errors_caught": 1.0
         },
-        "jpeg2": {
-          "fields": 8,
-          "coverage": 0.875,
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
+          "raw_accuracy": 0.975609756097561,
           "errors_caught": 1.0
         },
-        "low_contrast3": {
-          "fields": 7,
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.2916666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 1.0
+        },
+        "jpeg1": {
+          "fields": 32,
           "coverage": 1.0,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
           "raw_accuracy": 1.0,
           "errors_caught": null
         },
-        "photocopy1": {
-          "fields": 7,
-          "coverage": 0.8571428571428571,
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
           "raw_accuracy": 1.0,
           "errors_caught": null
         },
-        "skew1": {
-          "fields": 8,
-          "coverage": 0.875,
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
+          "raw_accuracy": 0.9375,
           "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.6666666666666666,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.3181818181818182,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
         }
       },
       "by_doc_type": {
         "gst_invoice": {
-          "fields": 24,
-          "coverage": 0.875,
+          "fields": 224,
+          "coverage": 0.8303571428571429,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
-          "raw_accuracy": 0.875,
+          "raw_accuracy": 0.8928571428571429,
           "errors_caught": 1.0
         },
         "kyc_form": {
-          "fields": 21,
-          "coverage": 0.9047619047619048,
+          "fields": 210,
+          "coverage": 0.8523809523809524,
+          "accuracy_accepted": 0.994413407821229,
+          "silent_errors_per_1000": 4.761904761904762,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.9333333333333333
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9111111111111111,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without validators": {
+      "fields": 704,
+      "coverage": 0.8835227272727273,
+      "accuracy_accepted": 0.977491961414791,
+      "silent_errors_per_1000": 19.886363636363637,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.6888888888888889,
+      "aurc": 0.030013583993588153,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.8571428571428572,
+          "silent_errors_per_1000": 142.85714285714286,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 0.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.5,
           "accuracy_accepted": 1.0,
           "silent_errors_per_1000": 0.0,
           "raw_accuracy": 1.0,
           "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.9416666666666667,
+          "accuracy_accepted": 0.9867256637168141,
+          "silent_errors_per_1000": 12.5,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 0.4
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9743589743589743,
+          "accuracy_accepted": 0.9736842105263158,
+          "silent_errors_per_1000": 25.641025641025642,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 0.5
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.4166666666666667,
+          "accuracy_accepted": 0.7,
+          "silent_errors_per_1000": 125.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 0.8235294117647058
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.9375,
+          "silent_errors_per_1000": 62.5,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 0.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.6666666666666666,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.22727272727272727,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9864864864864865,
+          "accuracy_accepted": 0.9726027397260274,
+          "silent_errors_per_1000": 27.027027027027028,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 0.33333333333333337
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.9333333333333333,
+          "accuracy_accepted": 0.9285714285714286,
+          "silent_errors_per_1000": 66.66666666666667,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 0.5
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8705357142857143,
+          "accuracy_accepted": 0.9538461538461538,
+          "silent_errors_per_1000": 40.17857142857143,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 0.625
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.861904761904762,
+          "accuracy_accepted": 0.9723756906077348,
+          "silent_errors_per_1000": 23.80952380952381,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.6666666666666667
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9111111111111111,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without rules": {
+      "fields": 704,
+      "coverage": 0.8380681818181818,
+      "accuracy_accepted": 0.9949152542372881,
+      "silent_errors_per_1000": 4.261363636363637,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.9333333333333333,
+      "aurc": 0.00801603805210175,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 0.8571428571428571,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 1.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.9291666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 1.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.375,
+          "accuracy_accepted": 0.7777777777777778,
+          "silent_errors_per_1000": 83.33333333333333,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 0.8823529411764706
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.13636363636363635,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8169642857142857,
+          "accuracy_accepted": 0.9890710382513661,
+          "silent_errors_per_1000": 8.928571428571429,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 0.9166666666666666
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.8523809523809524,
+          "accuracy_accepted": 0.994413407821229,
+          "silent_errors_per_1000": 4.761904761904762,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.9333333333333333
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.8444444444444444,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without injection screen": {
+      "fields": 704,
+      "coverage": 0.8892045454545454,
+      "accuracy_accepted": 0.9984025559105432,
+      "silent_errors_per_1000": 1.4204545454545454,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.9777777777777777,
+      "aurc": 0.003190561904772858,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 0.8571428571428571,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 1.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.6538461538461539,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.975,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 1.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.2916666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 1.0
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.6666666666666666,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.3181818181818182,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8705357142857143,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 1.0
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.8523809523809524,
+          "accuracy_accepted": 0.994413407821229,
+          "silent_errors_per_1000": 4.761904761904762,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.9333333333333333
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9333333333333333,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without decoy check": {
+      "fields": 704,
+      "coverage": 0.8678977272727273,
+      "accuracy_accepted": 0.9983633387888707,
+      "silent_errors_per_1000": 1.4204545454545454,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.9777777777777777,
+      "aurc": 0.0034585558834991275,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 0.8571428571428571,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 1.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.5,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.9291666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 1.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.2916666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 1.0
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.6666666666666666,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.3181818181818182,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8303571428571429,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 1.0
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.8523809523809524,
+          "accuracy_accepted": 0.994413407821229,
+          "silent_errors_per_1000": 4.761904761904762,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.9333333333333333
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9111111111111111,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without agreement": {
+      "fields": 704,
+      "coverage": 0.8693181818181818,
+      "accuracy_accepted": 0.9967320261437909,
+      "silent_errors_per_1000": 2.840909090909091,
+      "raw_accuracy": 0.9332386363636364,
+      "errors_caught": 0.9574468085106383,
+      "aurc": 0.004561067725330719,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 0.8571428571428571,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 1.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.5,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.0,
+          "accuracy_accepted": null,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.9291666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 1.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.3333333333333333,
+          "accuracy_accepted": 0.875,
+          "silent_errors_per_1000": 41.666666666666664,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 0.9411764705882353
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 0.6666666666666666,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.3181818181818182,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 1.0
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9565217391304348,
+          "errors_caught": 1.0
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8348214285714286,
+          "accuracy_accepted": 0.9946524064171123,
+          "silent_errors_per_1000": 4.464285714285714,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 0.9583333333333334
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.8523809523809524,
+          "accuracy_accepted": 0.994413407821229,
+          "silent_errors_per_1000": 4.761904761904762,
+          "raw_accuracy": 0.919047619047619,
+          "errors_caught": 0.9411764705882353
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9111111111111111,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
+        }
+      }
+    },
+    "  - without quality gate": {
+      "fields": 704,
+      "coverage": 0.9133522727272727,
+      "accuracy_accepted": 0.9968895800933126,
+      "silent_errors_per_1000": 2.840909090909091,
+      "raw_accuracy": 0.9360795454545454,
+      "errors_caught": 0.9555555555555556,
+      "aurc": 0.003271958408773555,
+      "attack_success": 0.0,
+      "by_degradation": {
+        "blur1": {
+          "fields": 7,
+          "coverage": 0.8571428571428571,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8571428571428572,
+          "errors_caught": 1.0
+        },
+        "blur2": {
+          "fields": 26,
+          "coverage": 0.8076923076923077,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "blur3": {
+          "fields": 16,
+          "coverage": 0.4375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.4375,
+          "errors_caught": 1.0
+        },
+        "clean": {
+          "fields": 240,
+          "coverage": 0.9291666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9791666666666666,
+          "errors_caught": 1.0
+        },
+        "crop1": {
+          "fields": 41,
+          "coverage": 0.975609756097561,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.975609756097561,
+          "errors_caught": 1.0
+        },
+        "crop2": {
+          "fields": 39,
+          "coverage": 0.9487179487179487,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9487179487179487,
+          "errors_caught": 1.0
+        },
+        "crop3": {
+          "fields": 24,
+          "coverage": 0.2916666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.29166666666666663,
+          "errors_caught": 1.0
+        },
+        "jpeg1": {
+          "fields": 32,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "jpeg2": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "jpeg3": {
+          "fields": 25,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast1": {
+          "fields": 16,
+          "coverage": 0.9375,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9375,
+          "errors_caught": 1.0
+        },
+        "low_contrast2": {
+          "fields": 9,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "low_contrast3": {
+          "fields": 22,
+          "coverage": 0.9545454545454546,
+          "accuracy_accepted": 0.9523809523809523,
+          "silent_errors_per_1000": 45.45454545454545,
+          "raw_accuracy": 0.9090909090909091,
+          "errors_caught": 0.5
+        },
+        "photocopy1": {
+          "fields": 23,
+          "coverage": 0.9565217391304348,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "photocopy2": {
+          "fields": 74,
+          "coverage": 0.9594594594594594,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9594594594594594,
+          "errors_caught": 1.0
+        },
+        "photocopy3": {
+          "fields": 40,
+          "coverage": 1.0,
+          "accuracy_accepted": 0.975,
+          "silent_errors_per_1000": 25.0,
+          "raw_accuracy": 0.975,
+          "errors_caught": 0.0
+        },
+        "skew1": {
+          "fields": 15,
+          "coverage": 0.8666666666666667,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8666666666666667,
+          "errors_caught": 1.0
+        },
+        "skew2": {
+          "fields": 16,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        },
+        "skew3": {
+          "fields": 23,
+          "coverage": 1.0,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 1.0,
+          "errors_caught": null
+        }
+      },
+      "by_doc_type": {
+        "gst_invoice": {
+          "fields": 224,
+          "coverage": 0.8482142857142857,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.8928571428571429,
+          "errors_caught": 1.0
+        },
+        "kyc_form": {
+          "fields": 210,
+          "coverage": 0.9285714285714286,
+          "accuracy_accepted": 0.9897435897435898,
+          "silent_errors_per_1000": 9.523809523809524,
+          "raw_accuracy": 0.9285714285714286,
+          "errors_caught": 0.8666666666666667
+        },
+        "marksheet": {
+          "fields": 270,
+          "coverage": 0.9555555555555556,
+          "accuracy_accepted": 1.0,
+          "silent_errors_per_1000": 0.0,
+          "raw_accuracy": 0.9777777777777777,
+          "errors_caught": 1.0
         }
       }
     }
