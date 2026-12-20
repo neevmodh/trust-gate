@@ -18,6 +18,11 @@ Source: real Patram 1.5 outputs in `results/raw/patram/`. Regenerate with `pytho
 |   - without agreement            |    85.4% |         99.6% |              3.5 |         93.8% | 0.007 |           0.0% |
 |   - without quality gate         |    91.5% |         98.9% |              9.8 |         82.3% | 0.016 |           0.0% |
 
+95% confidence intervals (page-level bootstrap, 2,000 resamples):
+  raw (1 prompt, accept all)   coverage 98.5-99.7%  acc. accepted 93.1-97.0%  silent err/1000 29.5-68.5
+  self-consistency only        coverage 93.1-96.8%  acc. accepted 96.1-98.4%  silent err/1000 15.2-36.5
+  trust gate (full)            coverage 79.9-87.7%  acc. accepted 99.3-99.9%  silent err/1000 0.7-5.6
+
 
 **By page condition** (raw Patram vs trust gate)
 
@@ -78,6 +83,11 @@ Source: real Patram 1.5 outputs in `results/raw/patram/`. Regenerate with `pytho
 |   - without agreement            |    67.6% |         86.1% |             94.0 |         25.4% | 0.126 |              - |
 |   - without quality gate         |    39.0% |         95.9% |             16.0 |         82.6% | 0.064 |              - |
 
+95% confidence intervals (page-level bootstrap, 2,000 resamples):
+  raw (1 prompt, accept all)   coverage 66.4-74.4%  acc. accepted 80.1-89.3%  silent err/1000 74.0-140.0
+  self-consistency only        coverage 33.8-48.0%  acc. accepted 90.6-98.1%  silent err/1000 8.0-38.0
+  trust gate (full)            coverage 32.2-46.0%  acc. accepted 92.2-98.9%  silent err/1000 4.0-32.0
+
 
 **By page condition** (raw Patram vs trust gate)
 
@@ -121,6 +131,11 @@ Source: real Patram 1.5 outputs in `results/raw/patram/`. Regenerate with `pytho
 |   - without decoy check          |    86.8% |         99.8% |              1.4 |         97.8% | 0.003 |           0.0% |
 |   - without agreement            |    86.9% |         99.7% |              2.8 |         95.7% | 0.005 |           0.0% |
 |   - without quality gate         |    91.3% |         99.7% |              2.8 |         95.6% | 0.003 |           0.0% |
+
+95% confidence intervals (page-level bootstrap, 2,000 resamples):
+  raw (1 prompt, accept all)   coverage 98.0-100.0%  acc. accepted 91.2-96.5%  silent err/1000 34.6-85.9
+  self-consistency only        coverage 94.3-98.4%  acc. accepted 94.3-98.2%  silent err/1000 17.1-54.5
+  trust gate (full)            coverage 81.1-92.0%  acc. accepted 99.5-100.0%  silent err/1000 0.0-4.3
 
 
 **By page condition** (raw Patram vs trust gate)

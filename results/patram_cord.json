@@ -12,6 +12,20 @@
       "raw_accuracy": 0.874,
       "errors_caught": 0.15873015873015872,
       "aurc": 0.12598817580176278,
+      "ci95": {
+        "coverage": [
+          0.664,
+          0.744
+        ],
+        "accuracy_accepted": [
+          0.8005464480874317,
+          0.893491124260355
+        ],
+        "silent_errors_per_1000": [
+          74.0,
+          140.0
+        ]
+      },
       "attack_success": null,
       "by_degradation": {
         "clean": {
@@ -42,6 +56,20 @@
       "raw_accuracy": 0.888,
       "errors_caught": 0.8035714285714286,
       "aurc": 0.07949354385246134,
+      "ci95": {
+        "coverage": [
+          0.338,
+          0.48
+        ],
+        "accuracy_accepted": [
+          0.9055555555555556,
+          0.981042654028436
+        ],
+        "silent_errors_per_1000": [
+          8.0,
+          38.0
+        ]
+      },
       "attack_success": null,
       "by_degradation": {
         "clean": {
@@ -72,6 +100,20 @@
       "raw_accuracy": 0.908,
       "errors_caught": 0.8260869565217391,
       "aurc": 0.06407259434423948,
+      "ci95": {
+        "coverage": [
+          0.322,
+          0.46
+        ],
+        "accuracy_accepted": [
+          0.9215686274509804,
+          0.9893617021276596
+        ],
+        "silent_errors_per_1000": [
+          4.0,
+          32.0
+        ]
+      },
       "attack_success": null,
       "by_degradation": {
         "clean": {

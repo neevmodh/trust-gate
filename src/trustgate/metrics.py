@@ -43,3 +43,31 @@ def aurc(records: list[Record]) -> float:
     """Area under the risk-coverage curve. Lower is better."""
     pts = risk_coverage(records)
     return sum(risk for _, risk in pts) / len(pts) if pts else 0.0
+
+
+def bootstrap_ci(pages: list[list[Record]], n: int = 2000, seed: int = 0, level: float = 0.95) -> dict:
+    """Page-level bootstrap confidence intervals.
+
+    Fields on one page share an image, so they are not independent: resample whole pages.
+    Returns {metric: (low, high)} for coverage, accuracy_accepted and silent_errors_per_1000.
+    Seeded, so the same inputs always give the same interval.
+    """
+    import random
+
+    rng = random.Random(seed)
+    keys = ("coverage", "accuracy_accepted", "silent_errors_per_1000")
+    draws: dict[str, list[float]] = {k: [] for k in keys}
+    if not pages:
+        return {k: (None, None) for k in keys}
+    for _ in range(n):
+        recs = [r for _ in pages for r in pages[rng.randrange(len(pages))]]
+        s = summarize(recs)
+        for k in keys:
+            if s[k] is not None:
+                draws[k].append(s[k])
+    lo_q, hi_q = (1 - level) / 2, 1 - (1 - level) / 2
+    out = {}
+    for k, v in draws.items():
+        v.sort()
+        out[k] = (v[int(lo_q * (len(v) - 1))], v[int(hi_q * (len(v) - 1))]) if v else (None, None)
+    return out

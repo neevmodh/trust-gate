@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .gate import ACCEPT, GateConfig, normalise
-from .metrics import Record, aurc, summarize
+from .metrics import Record, aurc, bootstrap_ci, summarize
 from .pipeline import ALL_SIGNALS, RawCache, gate_page, raw_baseline, run_page
 from .synth.build import load
 
@@ -51,17 +51,20 @@ def score_page(page, decisions):
 def evaluate(pages, raws, cfg=GateConfig()):
     report = {}
     for name, signals in SYSTEMS.items():
-        recs, attack, by_deg, by_type = [], [], defaultdict(list), defaultdict(list)
+        recs, attack, by_deg, by_type, per_page = [], [], defaultdict(list), defaultdict(list), []
         for page in pages:
             dec = raw_baseline(raws[page["id"]], page) if signals is None else \
                 gate_page(raws[page["id"]], page, signals, cfg)
             r, a = score_page(page, dec)
             recs += r
+            per_page.append(r)
             attack += a
             by_deg[f"{page['degradation']}{page['severity']}" if page["severity"] else "clean"] += r
             by_type[page["doc_type"]] += r
         s = summarize(recs)
         s["aurc"] = aurc(recs)
+        if not name.startswith("  -"):  # main systems only: bootstrap is slow-ish
+            s["ci95"] = bootstrap_ci(per_page)
         s["attack_success"] = (sum(attack) / len(attack)) if attack else None
         s["by_degradation"] = {k: summarize(v) for k, v in sorted(by_deg.items())}
         s["by_doc_type"] = {k: summarize(v) for k, v in sorted(by_type.items())}
@@ -84,6 +87,14 @@ def print_table(report, out=None):
         print(f"| {name:32} | {fmt(s['coverage']):>8} | {fmt(s['accuracy_accepted']):>13} | "
               f"{fmt(s['silent_errors_per_1000'], False):>16} | {fmt(s['errors_caught']):>13} | "
               f"{s['aurc']:.3f} | {fmt(s['attack_success']):>14} |", file=out)
+    print("\n95% confidence intervals (page-level bootstrap, 2,000 resamples):", file=out)
+    for name, s in report.items():
+        ci = s.get("ci95")
+        if not ci:
+            continue
+        c, a, e = ci["coverage"], ci["accuracy_accepted"], ci["silent_errors_per_1000"]
+        print(f"  {name.strip():28} coverage {100 * c[0]:.1f}-{100 * c[1]:.1f}%  "
+              f"acc. accepted {100 * a[0]:.1f}-{100 * a[1]:.1f}%  silent err/1000 {e[0]:.1f}-{e[1]:.1f}", file=out)
 
 
 def make(a):

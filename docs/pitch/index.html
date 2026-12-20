@@ -172,7 +172,7 @@
     <text x="1380" y="580" font-size="18" fill="#5F6670">Each decision records its reasons</text>
     <text x="1380" y="604" font-size="18" fill="#5F6670">for the human reviewer.</text>
   </svg>
-  <div class="ft"><span>Rule-based and auditable: no extra model and no training. Covered by 35 unit tests.</span><span>3</span></div>
+  <div class="ft"><span>Rule-based and auditable: no extra model and no training. Covered by 36 unit tests.</span><span>3</span></div>
 </section>
 
 <!-- 4 EXAMPLES -->
@@ -219,7 +219,8 @@
         <tr><td>Self-consistency (3 prompts)</td><td>95.0%</td><td>97.3%</td><td>25.3</td></tr>
         <tr class="hl"><td>Trust Gate</td><td>83.9%</td><td>99.7%</td><td>2.8</td></tr>
       </table>
-      <div class="sec" style="margin-top:44px">Public benchmark · CORD-v2 · 100 receipts, not used for tuning</div>
+      <div class="cap">95% page-level bootstrap intervals for silent errors: Trust Gate 0.7–5.6, raw Patram 29.5–68.5. They do not overlap.</div>
+      <div class="sec" style="margin-top:30px">Public benchmark · CORD-v2 · 100 receipts, not used for tuning</div>
       <table class="t">
         <tr><th>System</th><th>Accepted</th><th>Accuracy accepted</th><th>Silent errors / 1,000</th></tr>
         <tr><td>Raw Patram</td><td>70.4%</td><td>84.9%</td><td>106</td></tr>
@@ -295,7 +296,7 @@
     <div><div class="sec">Evaluation</div><ul class="b">
       <li style="font-size:24px">Held-out stress set plus the public CORD-v2 benchmark</li>
       <li style="font-size:24px">Frozen and final versions both reported</li>
-      <li style="font-size:24px">Reproducible at no cost: cached Patram outputs, Kaggle notebook, 35 tests</li></ul></div>
+      <li style="font-size:24px">Reproducible at no cost: cached Patram outputs, Kaggle notebook, 36 tests</li></ul></div>
     <div><div class="sec">Next steps</div><ul class="b">
       <li style="font-size:24px">Per-field thresholds set by the cost of an error</li>
       <li style="font-size:24px">Checks for names and addresses in Indic scripts</li>

@@ -47,3 +47,14 @@ def test_aurc_prefers_good_ranking():
     good = [Record(False, True, 0.9), Record(False, True, 0.8), Record(False, False, 0.1)]
     bad = [Record(False, False, 0.9), Record(False, True, 0.8), Record(False, True, 0.1)]
     assert aurc(good) < aurc(bad)
+
+
+def test_bootstrap_ci_brackets_point_estimate():
+    from trustgate.metrics import Record, bootstrap_ci, summarize
+    pages = [[Record(True, True)] * 5 + [Record(True, False)] for _ in range(20)] + \
+            [[Record(False, True)] * 6 for _ in range(10)]
+    ci = bootstrap_ci(pages, n=500)
+    point = summarize([r for p in pages for r in p])
+    lo, hi = ci["silent_errors_per_1000"]
+    assert lo <= point["silent_errors_per_1000"] <= hi
+    assert bootstrap_ci(pages, n=500) == ci  # seeded

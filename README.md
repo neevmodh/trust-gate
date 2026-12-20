@@ -6,7 +6,7 @@ Entry for the **Patram Innovision Hackathon by BharatGen, Track 3 (Zero silent e
 [![Live demo](https://img.shields.io/badge/live_demo-open-1F3A5F)](https://neevmodh.github.io/trust-gate/demo/)
 [![Write-up](https://img.shields.io/badge/write--up-2_pages_PDF-1F3A5F)](docs/WRITEUP.pdf)
 [![Pitch deck](https://img.shields.io/badge/pitch_deck-7_slides_PDF-1F3A5F)](docs/PITCH_DECK.pdf)
-[![Tests](https://img.shields.io/badge/tests-35_passing-2E7D4F)](tests/)
+[![Tests](https://img.shields.io/badge/tests-36_passing-2E7D4F)](tests/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-555)
 ![Model](https://img.shields.io/badge/model-Patram_1.5--7B-B8741A)
 
@@ -30,6 +30,7 @@ Real Patram 1.5-7B outputs, held-out test set of 178 pages and 1,423 fields:
 | Fields accepted with no person | 99.2% | **83.9%** |
 | Accuracy among accepted fields | 95.2% | **99.7%** |
 | Silent errors per 1,000 fields | 47.8 | **2.8** (17× fewer) |
+| 95% confidence interval (page-level bootstrap) | 29.5 – 68.5 | **0.7 – 5.6** |
 | Wrong values accepted | 68 | **4** |
 | Wrong values kept out of accept | 15.0% | **94.9%** |
 
@@ -121,18 +122,19 @@ Raw Patram would have accepted all of these. Trust Gate accepts only the value i
 ## Results in detail
 
 All numbers are real Patram 1.5 outputs (`results/raw/patram/`), re-scored with `--backend cache`.
-Mean Patram call: 14.5 s on Kaggle 2× T4.
+Mean Patram call: 14.5 s on Kaggle 2× T4. Brackets are 95% page-level bootstrap intervals (2,000 resamples, seeded):
+fields on one page share an image, so whole pages are resampled.
 
 | Split | System | Accepted | Accuracy of accepted | Silent errors / 1,000 |
 |---|---|---|---|---|
-| **test** (178 pages, 1,423 fields) | raw Patram | 99.2% | 95.2% | 47.8 |
+| **test** (178 pages, 1,423 fields) | raw Patram | 99.2% | 95.2% | 47.8 (29.5 – 68.5) |
 | | self-consistency only | 95.0% | 97.3% | 25.3 |
-| | **Trust Gate** | **83.9%** | **99.7%** | **2.8** |
-| **CORD-v2** (100 receipts, 500 fields) | raw Patram | 70.4% | 84.9% | 106.0 |
+| | **Trust Gate** | **83.9%** | **99.7%** | **2.8** (0.7 – 5.6) |
+| **CORD-v2** (100 receipts, 500 fields) | raw Patram | 70.4% | 84.9% | 106.0 (74.0 – 140.0) |
 | | self-consistency only | 41.0% | 94.6% | 22.0 |
-| | **Trust Gate** | **39.0%** | **95.9%** | **16.0** |
+| | **Trust Gate** | **39.0%** | **95.9%** | **16.0** (4.0 – 32.0) |
 | **dev** (88 pages, 704 fields) | raw Patram | 99.1% | 94.1% | 58.2 |
-| | **Trust Gate** | **86.8%** | **99.8%** | **1.4** |
+| | **Trust Gate** | **86.8%** | **99.8%** | **1.4** (0.0 – 4.3) |
 
 **By damage type** (test, silent errors per 1,000 fields):
 
@@ -181,7 +183,7 @@ Every reported number can be reproduced on a laptop, with no GPU, from the commi
 git clone https://github.com/neevmodh/trust-gate && cd trust-gate
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                                          # 35 tests
+pytest                                                          # 36 tests
 
 # Build the same data as the reported run
 python -m trustgate.synth.build --split dev  --n 30 --seed 1
@@ -231,7 +233,7 @@ configs/quality.json   sharpness reference per document type
 results/               metric JSON per split, raw Patram outputs, frozen v1
 docs/                  write-up, pitch deck, results, demo page, charts, screenshots
 notebooks/             Kaggle notebooks (smoke test and full run)
-tests/                 35 unit tests
+tests/                 36 unit tests
 video/                 source of the submission video (HyperFrames)
 ```
 

@@ -60,7 +60,8 @@ re-scored offline from the committed cache: `python -m trustgate.eval --split te
 ![risk vs coverage](figures/risk_coverage_test.png)
 
 Trust Gate cuts silent errors **17x** (68 to 4 wrong accepted fields) while a person still checks only
-16% of fields. Clean pages: 94% accepted, 0 errors. Blur level 3: raw Patram is 40% right; the gate
+16% of fields. 95% confidence intervals (page-level bootstrap) do not overlap: 0.7-5.6 silent errors
+per 1,000 for the gate vs 29.5-68.5 for raw Patram. Clean pages: 94% accepted, 0 errors. Blur level 3: raw Patram is 40% right; the gate
 accepts 13% of those fields. Ablation (removing one signal): checksums and the quality gate matter most
 (silent errors rise to 9.8 / 1,000 without either); agreement and rules add a little each.
 
