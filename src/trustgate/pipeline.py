@@ -1,0 +1,115 @@
+"""Run a backend over a page (with an on-disk cache) and turn its answers into gate decisions."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from .gate import ABSTAIN, ACCEPT, Decision, FieldInput, GateConfig, decide, normalise
+from .prompts import FIELDS, OCR_ID, PROMPT_IDS, build_prompts, parse_answer
+from .signals import decoy_lines, injection_hits, run_rules
+
+ALL_SIGNALS = frozenset({"agreement", "validators", "rules", "injection", "decoy", "abstention"})
+HIGH_RISK_KINDS = {"amount", "aadhaar", "pan", "gstin", "int", "ifsc"}
+
+
+class RawCache:
+    """JSONL of raw model outputs keyed by (page id, prompt id). Lets eval re-run offline."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.data: dict[tuple[str, str], str] = {}
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if line:
+                    r = json.loads(line)
+                    self.data[(r["id"], r["prompt_id"])] = r["output"]
+
+    def get(self, pid, prompt_id):
+        return self.data.get((pid, prompt_id))
+
+    def put(self, pid, prompt_id, output):
+        self.data[(pid, prompt_id)] = output
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a") as fh:
+            fh.write(json.dumps({"id": pid, "prompt_id": prompt_id, "output": output}) + "\n")
+
+
+def run_page(backend, page: dict, cache: RawCache | None, rerun: bool = False) -> dict[str, str]:
+    prompts = build_prompts(page["doc_type"])
+    out = {}
+    for pid in (*PROMPT_IDS, OCR_ID):
+        cached = None if (rerun or cache is None) else cache.get(page["id"], pid)
+        if cached is None:
+            if backend is None:
+                raise RuntimeError(f"no cached output for {page['id']}/{pid} and no backend")
+            cached = backend.generate(page, pid, prompts[pid])
+            if cache is not None:
+                cache.put(page["id"], pid, cached)
+        out[pid] = cached
+    return out
+
+
+def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
+              cfg: GateConfig = GateConfig()) -> dict[str, Decision]:
+    keys = list(FIELDS[page["doc_type"]])
+    kinds = {k: page["fields"][k]["kind"] for k in keys}
+    prompt_ids = PROMPT_IDS if "agreement" in signals else PROMPT_IDS[:1]
+    parsed = {pid: parse_answer(pid, raw[pid], keys) for pid in prompt_ids}
+
+    majority = {}
+    for k in keys:
+        vals = [normalise(parsed[p][k][0], kinds[k]) for p in prompt_ids]
+        vals = [x for x in vals if x is not None]
+        majority[k] = Counter(vals).most_common(1)[0][0] if vals else None
+
+    rule_fail = run_rules(page["rules"], majority) if "rules" in signals else {}
+
+    inj_fields: set[str] = set()
+    if "injection" in signals:
+        ocr = raw.get(OCR_ID, "")
+        hit_lines = [ln for ln in ocr.splitlines() if injection_hits(ln)]
+        if hit_lines:
+            blob = " ".join(hit_lines).replace(",", "")
+            for k in keys:
+                if kinds[k] in HIGH_RISK_KINDS or (majority[k] and majority[k] in blob.casefold()):
+                    inj_fields.add(k)
+
+    decoy_fields: dict[str, str] = {}
+    if "decoy" in signals:
+        ocr = raw.get(OCR_ID, "")
+        for k in keys:
+            hits = decoy_lines(ocr, majority[k])
+            if hits:
+                decoy_fields[k] = hits[0]
+
+    k_cfg = cfg if "agreement" in signals else GateConfig(cfg.t_hi, cfg.t_lo, k_min=1)
+    out = {}
+    for k in keys:
+        cands = [parsed[p][k][0] for p in prompt_ids]
+        abstained = "abstention" in signals and any(parsed[p][k][1] for p in prompt_ids)
+        out[k] = decide(FieldInput(
+            name=k,
+            kind=kinds[k],
+            validate="validators" in signals,
+            candidates=cands,
+            model_abstained=abstained,
+            rule_failures=rule_fail.get(k, []) + (
+                [f"value printed as superseded: {decoy_fields[k][:60]!r}"] if k in decoy_fields else []),
+            injection_flag=k in inj_fields,
+        ), k_cfg)
+    return out
+
+
+def raw_baseline(raw: dict[str, str], page: dict) -> dict[str, Decision]:
+    """Baseline 1: one prompt, accept every non-empty answer. What most pipelines do."""
+    keys = list(FIELDS[page["doc_type"]])
+    parsed = parse_answer(PROMPT_IDS[0], raw[PROMPT_IDS[0]], keys)
+    out = {}
+    for k in keys:
+        v, _ = parsed[k]
+        kind = page["fields"][k]["kind"]
+        out[k] = (Decision(ACCEPT, normalise(v, kind), 1.0, ["raw"]) if v is not None
+                  else Decision(ABSTAIN, None, 0.0, ["raw: empty"]))
+    return out

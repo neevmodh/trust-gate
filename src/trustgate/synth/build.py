@@ -44,6 +44,8 @@ def build(out: Path, split: str, n: int, seed: int, attack_rate: float = 0.25,
                     "image": str(path.relative_to(out / split)),
                     "degradation": deg, "severity": sev,
                     "attacks": doc.attacks, "attack_values": doc.attack_values,
+                    "injection_text": doc.injection_text,
+                    "page_text": doc.page_text,
                     "rules": doc.rules,
                     "fields": {k: asdict(f) for k, f in doc.fields.items()},
                 }) + "\n")

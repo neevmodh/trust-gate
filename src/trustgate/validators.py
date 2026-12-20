@@ -158,6 +158,7 @@ FIELD_VALIDATORS = {
     "mobile": mobile_valid,
     "date": date_valid,
     "amount": lambda v: parse_amount(v) is not None,
+    "int": lambda v: bool(re.fullmatch(r"\d+", (v or "").strip())),
 }
 
 

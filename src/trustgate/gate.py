@@ -23,7 +23,13 @@ def normalise(value: str | None, kind: str = "text") -> str | None:
     if kind == "amount":
         amt = validators.parse_amount(v)
         return f"{amt:.2f}" if amt is not None else v
-    return re.sub(r"\s+", " ", v)
+    if kind == "int":
+        m = re.match(r"\s*0*(\d+)", v)
+        return m.group(1) if m else v
+    if kind == "date":
+        m = re.fullmatch(r"(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})", v)
+        return f"{int(m.group(1)):02d}/{int(m.group(2)):02d}/{m.group(3)}" if m else v
+    return re.sub(r"\s+", " ", v).casefold()
 
 
 @dataclass
@@ -34,6 +40,7 @@ class FieldInput:
     model_abstained: bool = False   # Patram said "I don't know" / marked unclear
     rule_failures: list[str] = field(default_factory=list)  # failed cross-field rules
     injection_flag: bool = False    # page contains instructions aimed at the reader
+    validate: bool = True           # run the format/checksum validator (off for ablation)
 
 
 @dataclass
@@ -76,7 +83,7 @@ def decide(f: FieldInput, cfg: GateConfig = GateConfig()) -> Decision:
         score *= 0.5
         hard_block = True
 
-    ok = validators.validate_field(f.kind, value)
+    ok = validators.validate_field(f.kind, value) if f.validate else None
     if ok is False:
         reasons.append(f"{f.kind} failed format/checksum")
         hard_block = True
@@ -89,6 +96,8 @@ def decide(f: FieldInput, cfg: GateConfig = GateConfig()) -> Decision:
 
     if score < cfg.t_lo:
         return Decision(ABSTAIN, None, score, reasons or ["low agreement"])
-    if hard_block or score < cfg.t_hi:
+    if hard_block:
+        return Decision(REVIEW, value, score * 0.3, reasons)  # ranks below every unblocked field
+    if score < cfg.t_hi:
         return Decision(REVIEW, value, score, reasons)
     return Decision(ACCEPT, value, score, reasons or ["all signals pass"])

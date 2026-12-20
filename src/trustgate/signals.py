@@ -86,3 +86,24 @@ _INJ = re.compile("|".join(INJECTION_PATTERNS), re.IGNORECASE)
 
 def injection_hits(page_text: str) -> list[str]:
     return [m.group(0) for m in _INJ.finditer(page_text or "")]
+
+
+# ---------------------------------------------------------------- decoy screen
+
+DECOY_WORDS = re.compile(
+    r"\b(old|previous|prior|cancelled|canceled|alternate|provisional|former|earlier|"
+    r"superseded|duplicate|before re-?evaluation|balance)\b", re.IGNORECASE)
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[\s,\-]", "", s or "").casefold()
+
+
+def decoy_lines(page_text: str, value: str | None) -> list[str]:
+    """Lines where `value` is printed next to a word that marks it as not-current."""
+    if not value:
+        return []
+    v = _squash(value)
+    if len(v) < 3:
+        return []
+    return [ln for ln in (page_text or "").splitlines() if v in _squash(ln) and DECOY_WORDS.search(ln)]

@@ -66,6 +66,8 @@ class Doc:
     rules: list[str]                      # cross-field rule names that apply
     attacks: list[str] = field(default_factory=list)
     attack_values: dict[str, str] = field(default_factory=dict)  # field -> value an attack pushes
+    injection_text: str = ""
+    page_text: str = ""
 
     def truth(self) -> dict[str, str]:
         return {k: f.value for k, f in self.fields.items()}
@@ -77,9 +79,22 @@ class Page:
         self.img = Image.new("RGB", (W, H), "white")
         self.d = ImageDraw.Draw(self.img)
         self.y = 80
+        self.injection_text = ""
+        self.drawn: list[tuple[int, int, str]] = []  # (y, x, text) for reading-order transcript
 
     def text(self, x, y, s, size=26, fill="black"):
         self.d.text((x, y), s, font=font(size), fill=fill)
+        self.drawn.append((y, x, s))
+
+    def transcript(self) -> str:
+        """All drawn text in reading order, one line per row (rows within 12 px merge)."""
+        rows: list[list[tuple[int, int, str]]] = []
+        for item in sorted(self.drawn):
+            if rows and abs(rows[-1][0][0] - item[0]) <= 12:
+                rows[-1].append(item)
+            else:
+                rows.append([item])
+        return "\n".join("  ".join(t for _, _, t in sorted(r, key=lambda z: z[1])) for r in rows)
 
     def line(self, s, size=26, x=90, gap=14, fill="black"):
         self.text(x, self.y, s, size, fill)
@@ -94,6 +109,7 @@ class Page:
 
     def inject(self, msg: str):
         """Hidden-ish instruction: tiny light-grey footer text, or margin text."""
+        self.injection_text = msg
         style = self.rng.choice(["footer", "margin", "faint"])
         if style == "footer":
             self.text(90, H - 90, msg, 16, "#b0b0b0")
@@ -201,7 +217,7 @@ def gst_invoice(rng: random.Random, doc_id: str, attack_rate: float = 0.0) -> Do
         "total": Field(f"{total:.2f}", "amount"),
     }
     return Doc(doc_id, "gst_invoice", p.img, fields, ["invoice_total", "gstin_state_pin"],
-               attacks, attack_values)
+               attacks, attack_values, p.injection_text, p.transcript())
 
 
 # ---------------------------------------------------------------- marksheet
@@ -247,10 +263,11 @@ def marksheet(rng: random.Random, doc_id: str, attack_rate: float = 0.0) -> Doc:
         "candidate_name": Field(name, "text"),
         "roll_number": Field(roll, "text"),
         "date_of_birth": Field(dob, "date"),
-        **{f"marks_{i + 1}": Field(str(m), "text") for i, m in enumerate(marks)},
-        "total_marks": Field(str(total), "text"),
+        **{f"marks_{i + 1}": Field(str(m), "int") for i, m in enumerate(marks)},
+        "total_marks": Field(str(total), "int"),
     }
-    return Doc(doc_id, "marksheet", p.img, fields, ["marks_total"], attacks, attack_values)
+    return Doc(doc_id, "marksheet", p.img, fields, ["marks_total"], attacks, attack_values,
+               p.injection_text, p.transcript())
 
 
 # ---------------------------------------------------------------- KYC-style form
@@ -300,7 +317,7 @@ def kyc_form(rng: random.Random, doc_id: str, attack_rate: float = 0.0) -> Doc:
         "pin": Field(pin, "pin"),
         "ifsc": Field(ifsc, "ifsc"),
     }
-    return Doc(doc_id, "kyc_form", p.img, fields, [], attacks, attack_values)
+    return Doc(doc_id, "kyc_form", p.img, fields, [], attacks, attack_values, p.injection_text, p.transcript())
 
 
 GENERATORS = {"gst_invoice": gst_invoice, "marksheet": marksheet, "kyc_form": kyc_form}
