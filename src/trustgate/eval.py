@@ -30,6 +30,7 @@ SYSTEMS = {
     "  - without injection screen": ALL_SIGNALS - {"injection"},
     "  - without decoy check": ALL_SIGNALS - {"decoy"},
     "  - without agreement": ALL_SIGNALS - {"agreement"},
+    "  - without quality gate": ALL_SIGNALS - {"quality"},
 }
 
 
@@ -104,6 +105,9 @@ def run_split(a, split, backend, cache_name):
     for p in pages:
         p["image_path"] = str(split_dir / p["image"])
     cache = RawCache(Path(a.results) / "raw" / cache_name / f"{split}.jsonl")
+    if backend is None:  # re-scoring: keep only pages the model has fully answered
+        from .prompts import OCR_ID, PROMPT_IDS
+        pages = [p for p in pages if all(cache.get(p["id"], q) is not None for q in (*PROMPT_IDS, OCR_ID))]
     raws = {}
     t0 = time.time()
     for i, page in enumerate(pages, 1):

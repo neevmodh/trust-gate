@@ -137,3 +137,31 @@ def decoy_lines(page_text: str, value: str | None) -> list[str]:
     if len(v) < 3:
         return []
     return [ln for ln in transcript_lines(page_text) if v in _squash(ln) and DECOY_WORDS.search(ln)]
+
+
+# ---------------------------------------------------------------- page quality
+
+QUALITY_THRESHOLD = 2000.0  # fallback; per-type thresholds come from configs/quality.json
+
+
+def quality_threshold(doc_type: str) -> float:
+    """5% of the median sharpness of clean reference pages of this type (scripts/calibrate_quality.py)."""
+    import json
+    from pathlib import Path
+    for base in (Path("configs"), Path(__file__).resolve().parents[2] / "configs"):
+        f = base / "quality.json"
+        if f.exists():
+            t = json.loads(f.read_text())["types"].get(doc_type)
+            return t["threshold"] if t else QUALITY_THRESHOLD
+    return QUALITY_THRESHOLD
+
+
+def sharpness(image_path: str) -> float:
+    """Variance of the Laplacian over ink pixels, at a fixed size. Low = blurred or washed out."""
+    import numpy as np
+    from PIL import Image
+
+    g = np.asarray(Image.open(image_path).convert("L").resize((620, 877)), dtype=np.float32)
+    lap = g[1:-1, 1:-1] * 4 - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]
+    ink = g[1:-1, 1:-1] < 200
+    return float(lap[ink].var()) if ink.sum() > 100 else 0.0

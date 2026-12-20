@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from . import validators
 
 ACCEPT, REVIEW, ABSTAIN = "accept", "review", "abstain"
+CHECKSUM_KINDS = {"aadhaar", "gstin"}  # real check digits; PAN/IFSC/PIN are format-only
 
 
 def normalise(value: str | None, kind: str = "text") -> str | None:
@@ -18,7 +19,10 @@ def normalise(value: str | None, kind: str = "text") -> str | None:
     v = str(value).strip()
     if not v:
         return None
-    if kind in {"aadhaar", "pan", "gstin", "ifsc", "pin", "mobile"}:
+    if kind == "mobile":
+        d = re.sub(r"\D", "", v)
+        return d[-10:] if len(d) > 10 and d[:-10] in ("91", "0", "091") else d
+    if kind in {"aadhaar", "pan", "gstin", "ifsc", "pin"}:
         return re.sub(r"[\s\-]", "", v).upper()
     if kind == "amount":
         amt = validators.parse_amount(v)
@@ -44,6 +48,8 @@ class FieldInput:
     rule_failures: list[str] = field(default_factory=list)  # failed cross-field rules
     injection_flag: bool = False    # page contains instructions aimed at the reader
     validate: bool = True           # run the format/checksum validator (off for ablation)
+    low_quality: bool = False       # page is blurred/washed out: accept only independently verified fields
+    verified: bool = False          # passed a checksum or a cross-field rule it takes part in
 
 
 @dataclass
@@ -97,6 +103,9 @@ def decide(f: FieldInput, cfg: GateConfig = GateConfig()) -> Decision:
         hard_block = True
     if f.injection_flag:
         reasons.append("injection detected on page")
+        hard_block = True
+    if f.low_quality and not (f.verified or (ok is True and f.kind in CHECKSUM_KINDS)):
+        reasons.append("low-quality page and no independent check for this field")
         hard_block = True
 
     if score < cfg.t_lo:

@@ -4,7 +4,8 @@ __pycache__/
 .env
 *.egg-info/
 data/generated/
-results/raw/
+results/raw/*
+!results/raw/patram/
 .DS_Store
 results/simulated*
 results/raw/simulated/

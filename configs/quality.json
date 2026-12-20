@@ -1,0 +1,29 @@
+{
+  "fraction": 0.05,
+  "types": {
+    "gst_invoice": {
+      "median": 38507.279296875,
+      "threshold": 1925.3639648437502,
+      "n": 20,
+      "source": "dev split, clean pages"
+    },
+    "kyc_form": {
+      "median": 37470.12890625,
+      "threshold": 1873.5064453125,
+      "n": 20,
+      "source": "dev split, clean pages"
+    },
+    "marksheet": {
+      "median": 38961.7890625,
+      "threshold": 1948.089453125,
+      "n": 20,
+      "source": "dev split, clean pages"
+    },
+    "cord_receipt": {
+      "median": 285.37652587890625,
+      "threshold": 14.268826293945313,
+      "n": 100,
+      "source": "CORD-v2 validation images"
+    }
+  }
+}

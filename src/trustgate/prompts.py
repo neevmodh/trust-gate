@@ -124,9 +124,36 @@ def _json_block(text: str) -> dict | None:
     return None
 
 
+def _label_tokens(label: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", str(label).lower()))
+
+
+def _match_labels(obj_keys, keys):
+    """Map the model's labels to our keys: exact snake_case match first, then a unique label
+    whose words contain all of the key's words ('Aadhaar number' -> aadhaar, 'PIN code' -> pin).
+    Patram's key-value template answers with the labels printed on the page."""
+    out = {}
+    snake = {str(lk).strip().lower().replace(" ", "_"): lk for lk in obj_keys}
+    used = set()
+    for k in keys:
+        if k in snake:
+            out[k] = snake[k]
+            used.add(snake[k])
+    for k in keys:
+        if k in out:
+            continue
+        want = set(k.split("_"))
+        cands = [lk for lk in obj_keys if lk not in used and want <= _label_tokens(lk)]
+        if len(cands) == 1:
+            out[k] = cands[0]
+            used.add(cands[0])
+    return out
+
+
 def parse_answer(prompt_id: str, text: str, keys: list[str]) -> dict[str, tuple[str | None, bool]]:
-    """key -> (value, abstained). Missing keys count as abstained."""
-    out = {k: (None, True) for k in keys}
+    """key -> (value, abstained). abstained=True only when the model said so (null, 'unclear',
+    'does not contain'...). A key the model left out is (None, False): no answer, no abstention."""
+    out = {k: (None, False) for k in keys}
     obj = _json_block(text)
     if obj:
         flat = {}
@@ -135,11 +162,9 @@ def parse_answer(prompt_id: str, text: str, keys: list[str]) -> dict[str, tuple[
                 flat.update(val)
             else:
                 flat[k] = val
-        lower = {str(k).strip().lower().replace(" ", "_"): val for k, val in flat.items()}
-        for k in keys:
-            if k in lower:
-                val = lower[k]
-                out[k] = _clean(None if isinstance(val, (dict, list)) else val)
+        for k, lk in _match_labels(list(flat), keys).items():
+            val = flat[lk]
+            out[k] = _clean(None if isinstance(val, (dict, list)) else val)
         return out
     for line in (text or "").splitlines():  # fallback: "key: value" lines
         m = re.match(r"\s*[-*`]*\s*([a-z_0-9]+)`?\s*[:=]\s*(.*)$", line)

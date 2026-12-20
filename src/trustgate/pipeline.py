@@ -9,9 +9,15 @@ from pathlib import Path
 
 from .gate import ABSTAIN, ACCEPT, Decision, FieldInput, GateConfig, decide, normalise
 from .prompts import FIELDS, OCR_ID, PROMPT_IDS, build_prompts, parse_answer
-from .signals import decoy_lines, injection_hits, run_rules, transcript_lines
+from .signals import RULES, decoy_lines, injection_hits, quality_threshold, run_rules, sharpness, transcript_lines
 
-ALL_SIGNALS = frozenset({"agreement", "validators", "rules", "injection", "decoy", "abstention"})
+ALL_SIGNALS = frozenset({"agreement", "validators", "rules", "injection", "decoy", "abstention", "quality"})
+RULE_FIELDS = {
+    "invoice_total": ("taxable_value", "tax_amount", "total"),
+    "gstin_state_pin": ("seller_gstin", "seller_pin"),
+    "marks_total": tuple(f"marks_{i}" for i in range(1, 6)) + ("total_marks",),
+    "cash_change": ("cash_price", "change_price", "total_price"),
+}
 HIGH_RISK_KINDS = {"amount", "aadhaar", "pan", "gstin", "int", "ifsc"}
 
 
@@ -76,6 +82,19 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
         majority[k] = Counter(vals).most_common(1)[0][0] if vals else None
 
     rule_fail = run_rules(page["rules"], majority) if "rules" in signals else {}
+    # fields a rule actually checked and passed (all its inputs present, no failure)
+    rule_ok: set[str] = set()
+    if "rules" in signals:
+        for name in page["rules"]:
+            involved = RULE_FIELDS.get(name, ())
+            if involved and all(majority.get(f) for f in involved) and not RULES[name](majority):
+                rule_ok.update(involved)
+
+    low_q = False
+    if "quality" in signals:
+        if "sharpness" not in page and page.get("image_path"):
+            page["sharpness"] = sharpness(page["image_path"])
+        low_q = page.get("sharpness", 1e9) < quality_threshold(page["doc_type"])
 
     inj_fields: set[str] = set()
     if "injection" in signals:
@@ -109,6 +128,8 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
             rule_failures=rule_fail.get(k, []) + (
                 [f"value printed as superseded: {decoy_fields[k][:60]!r}"] if k in decoy_fields else []),
             injection_flag=k in inj_fields,
+            low_quality=low_q,
+            verified=k in rule_ok,
         ), k_cfg)
     return out
 

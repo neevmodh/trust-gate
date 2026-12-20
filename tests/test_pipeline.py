@@ -15,7 +15,21 @@ def test_parse_json_and_lines():
     assert out == {"a": ("1", False), "b": (None, True), "c": ("x y", False)}
     nested = parse_answer("p1_schema", '{"doc": {"A": "1"}, "b": "The field is blank."}', keys)
     assert nested["a"] == ("1", False) and nested["b"] == (None, True)
-    assert parse_answer("p1_schema", "garbage", keys)["a"] == (None, True)
+    assert parse_answer("p1_schema", "garbage", keys)["a"] == (None, False)
+
+
+def test_printed_labels_map_to_keys():
+    keys = ["full_name", "aadhaar", "pin", "ifsc", "mobile"]
+    out = parse_answer("p2_kv", '{"Full name": "A B", "Aadhaar number": "2736 6258 5170", '
+                       '"PIN code": "400061", "Branch IFSC": "AYGR09OZ6WW"}', keys)
+    assert out["aadhaar"] == ("2736 6258 5170", False) and out["pin"] == ("400061", False)
+    assert out["ifsc"][0] == "AYGR09OZ6WW" and out["full_name"][0] == "A B"
+    assert out["mobile"] == (None, False)  # left out, not an abstention
+
+
+def test_mobile_prefix_normalised():
+    from trustgate.gate import normalise
+    assert normalise("+91 64999 62283", "mobile") == normalise("6499962283", "mobile") == "6499962283"
 
 
 def test_prompts_carry_guard():
