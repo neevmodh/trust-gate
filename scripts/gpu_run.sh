@@ -7,7 +7,12 @@ MODE="${1:-hf}"
 SCOPE="${2:-smoke}"
 : "${HF_TOKEN:?set HF_TOKEN (Hugging Face read token, after accepting the Patram terms)}"
 
-python -m pip install -q -e ".[model,dev]" "torch==2.10.0" torchvision pillow
+# Kaggle/Colab already ship torch: set SKIP_TORCH=1 there to keep their CUDA build.
+if [ "${SKIP_TORCH:-0}" = "1" ]; then
+  python -m pip install -q -e ".[model,dev]" bitsandbytes
+else
+  python -m pip install -q -e ".[model,dev]" "torch==2.10.0" torchvision pillow bitsandbytes
+fi
 
 # Same seeds as the paper trail in APPROACH.md, so data is identical everywhere.
 python -m trustgate.synth.build --split dev  --n 60  --seed 1

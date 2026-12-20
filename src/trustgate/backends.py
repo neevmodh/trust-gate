@@ -43,12 +43,20 @@ class HFBackend:
 
         self.model_id = model_id or os.environ.get("PATRAM_MODEL", "bharatgenai/Patram1.5-7B")
         token = os.environ.get("HF_TOKEN")
-        device = "cuda:0" if torch.cuda.is_available() else "cpu"
+        # PATRAM_DTYPE: bf16 (A100/L4/RTX 30xx+, default) or fp16 (T4/P100, e.g. free Kaggle/Colab).
+        # PATRAM_4BIT=1 loads 4-bit NF4 via bitsandbytes (~6 GB, fits one T4; accuracy may drop: report it).
+        # With several GPUs, device_map="auto" splits the model (Kaggle 2x T4 fits fp16 this way).
+        dtype = {"bf16": torch.bfloat16, "fp16": torch.float16}[os.environ.get("PATRAM_DTYPE", "bf16")]
+        kw = {"torch_dtype": dtype}
+        if os.environ.get("PATRAM_4BIT") == "1":
+            from transformers import BitsAndBytesConfig
+            kw["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype)
+        kw["device_map"] = "auto" if torch.cuda.is_available() else "cpu"
         self.processor = AutoProcessor.from_pretrained(self.model_id, trust_remote_code=True, token=token)
         self.model = AutoModelForImageTextToText.from_pretrained(
-            self.model_id, trust_remote_code=True, torch_dtype=torch.bfloat16,
-            device_map=device, token=token,
-        ).eval()
+            self.model_id, trust_remote_code=True, token=token, **kw).eval()
+        self.precision = ("4bit-" if kw.get("quantization_config") else "") + os.environ.get("PATRAM_DTYPE", "bf16")
         self.max_new_tokens = max_new_tokens
         self.torch = torch
 
