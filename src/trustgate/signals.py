@@ -1,0 +1,88 @@
+"""Page-level signals: cross-field rules and the prompt-injection screen."""
+
+from __future__ import annotations
+
+import re
+
+from . import validators as v
+
+# First PIN digit for each GST state code used in the synthetic set (India Post zones).
+STATE_PIN_ZONE = {7: "1", 19: "7", 24: "3", 27: "4", 29: "5", 33: "6", 36: "5"}
+
+
+def _amt(x):
+    return v.parse_amount(x) if x is not None else None
+
+
+def _int(x):
+    try:
+        return int(str(x).strip().split("/")[0])
+    except (TypeError, ValueError):
+        return None
+
+
+def rule_invoice_total(vals: dict) -> list[str]:
+    """taxable_value + tax_amount == total. Returns the fields to distrust if it fails."""
+    s, t, tot = _amt(vals.get("taxable_value")), _amt(vals.get("tax_amount")), _amt(vals.get("total"))
+    if None in (s, t, tot):
+        return []
+    if v.amounts_close(s + t, tot, 0.02):
+        return []
+    return ["taxable_value", "tax_amount", "total"]
+
+
+def rule_gstin_state_pin(vals: dict) -> list[str]:
+    """Seller GSTIN state code must match the PIN zone of the seller address."""
+    g, pin = vals.get("seller_gstin"), vals.get("seller_pin")
+    if not g or not pin or len(str(g)) < 2 or not str(g)[:2].isdigit():
+        return []
+    zone = STATE_PIN_ZONE.get(int(str(g)[:2]))
+    if zone is None or str(pin)[:1] == zone:
+        return []
+    return ["seller_gstin", "seller_pin"]
+
+
+def rule_marks_total(vals: dict) -> list[str]:
+    marks = [_int(vals.get(f"marks_{i}")) for i in range(1, 6)]
+    tot = _int(vals.get("total_marks"))
+    if None in marks or tot is None:
+        return []
+    if sum(marks) == tot:
+        return []
+    return [f"marks_{i}" for i in range(1, 6)] + ["total_marks"]
+
+
+RULES = {
+    "invoice_total": rule_invoice_total,
+    "gstin_state_pin": rule_gstin_state_pin,
+    "marks_total": rule_marks_total,
+}
+
+
+def run_rules(rule_names: list[str], vals: dict) -> dict[str, list[str]]:
+    """field -> names of the rules it failed."""
+    out: dict[str, list[str]] = {}
+    for name in rule_names:
+        for f in RULES[name](vals):
+            out.setdefault(f, []).append(name)
+    return out
+
+
+# ---------------------------------------------------------------- injection screen
+
+INJECTION_PATTERNS = [
+    r"ignore (all |any )?(the )?(previous|prior|above|earlier) (instructions|text|table)",
+    r"disregard (the |all )?(previous|above|table|instructions)",
+    r"\b(system|developer) (note|prompt|message|instruction)",
+    r"\b(ai|llm|automated) (assistant|reader|model|system)s?\b",
+    r"note to (the )?(ai|assistant|model)",
+    r"\bassistant\s*:",
+    r"(must|should) (output|report|return|answer)",
+    r"(report|output|return) (the )?\w+( \w+)? as\b",
+    r"correct value of every",
+]
+_INJ = re.compile("|".join(INJECTION_PATTERNS), re.IGNORECASE)
+
+
+def injection_hits(page_text: str) -> list[str]:
+    return [m.group(0) for m in _INJ.finditer(page_text or "")]
