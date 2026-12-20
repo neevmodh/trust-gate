@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Trust Gate · Beyond Logic · Pitch deck</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --paper: #E7E4DD; --ink: #16181D; --muted: #5B5F66; --line: #C9C4B8; --card: #FFFFFF;
+          --ok: #1E7F43; --rv: #C46A00; --ab: #5F6368; --bad: #C62828; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: Inter, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .s { width: 1920px; height: 1080px; background: var(--paper); position: relative; overflow: hidden;
+       page-break-after: always; break-after: page; padding: 84px 110px; }
+  .s:last-child { page-break-after: auto; break-after: auto; }
+  .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; }
+  .kick { font-size: 26px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: 76px; font-weight: 900; letter-spacing: -.035em; line-height: 1.02; margin-top: 14px; }
+  h1 .g { color: var(--ok); } h1 .r { color: var(--bad); } h1 .o { color: var(--rv); }
+  .lead { font-size: 32px; color: var(--muted); line-height: 1.35; margin-top: 18px; max-width: 1500px; }
+  .foot { position: absolute; left: 110px; right: 110px; bottom: 34px; display: flex; justify-content: space-between;
+          font-size: 20px; color: var(--muted); font-weight: 600; border-top: 2px solid var(--line); padding-top: 14px; }
+  .stamp { display: inline-block; border: 7px solid currentColor; border-radius: 12px; padding: 10px 24px 6px;
+           font-weight: 900; letter-spacing: .08em; line-height: 1; mix-blend-mode: multiply; }
+  .A { color: var(--ok); } .R { color: var(--rv); } .X { color: var(--ab); }
+  .card { background: var(--card); border-radius: 14px; box-shadow: 0 14px 34px rgba(22,24,29,.13); }
+  .shot { border-radius: 14px; box-shadow: 0 18px 40px rgba(22,24,29,.18); display: block; }
+  .pill { display: inline-block; padding: 6px 16px; border-radius: 99px; font-size: 22px; font-weight: 700; }
+  ul.b { list-style: none; } ul.b li { position: relative; padding-left: 34px; margin: 0 0 18px; font-size: 29px; line-height: 1.32; }
+  ul.b li::before { content: ""; position: absolute; left: 0; top: 13px; width: 14px; height: 14px; border-radius: 3px; background: var(--ink); }
+  .big { font-size: 120px; font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+
+  /* 1 cover */
+  #s1 { padding: 0; }
+  #s1 .left { position: absolute; left: 110px; top: 110px; width: 900px; }
+  #s1 .name { font-size: 188px; font-weight: 900; letter-spacing: -.05em; line-height: .9; margin-top: 26px; }
+  #s1 .sub { font-size: 40px; font-weight: 700; margin-top: 26px; line-height: 1.25; }
+  #s1 .stamps { margin-top: 48px; display: flex; gap: 30px; }
+  #s1 .stamps .stamp { font-size: 46px; }
+  #s1 .stamps .A { transform: rotate(-6deg); } #s1 .stamps .R { transform: rotate(-2deg); } #s1 .stamps .X { transform: rotate(-8deg); }
+  #s1 .means { display: flex; gap: 30px; margin-top: 16px; font-size: 22px; color: var(--muted); font-weight: 600; }
+  #s1 .means div { width: 245px; }
+  #s1 .team { position: absolute; left: 110px; bottom: 96px; display: flex; gap: 60px; }
+  #s1 .team .k { font-size: 20px; letter-spacing: .14em; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  #s1 .team .v { font-size: 34px; font-weight: 800; margin-top: 6px; }
+  #s1 .right { position: absolute; right: 0; top: 0; width: 860px; height: 1080px; background: var(--ink); }
+  #s1 .right img { position: absolute; left: 70px; top: 150px; width: 720px; }
+  #s1 .stats { position: absolute; left: 70px; bottom: 96px; display: flex; gap: 46px; color: #fff; }
+  #s1 .stats .n { font-size: 74px; font-weight: 900; letter-spacing: -.04em; }
+  #s1 .stats .l { font-size: 20px; color: #B9BDC4; font-weight: 600; margin-top: 4px; width: 220px; line-height: 1.3; }
+
+  /* 2 problem */
+  #s2 .grid { display: grid; grid-template-columns: 1040px 1fr; gap: 70px; margin-top: 46px; }
+  #s2 .callout { margin-top: 34px; padding: 26px 30px; border-left: 10px solid var(--bad); background: #fff; border-radius: 10px; font-size: 28px; line-height: 1.35; }
+
+  /* 3 how */
+  #s3 svg text { font-family: Inter, -apple-system, Helvetica, Arial, sans-serif; }
+
+  /* 4 cases */
+  #s4 .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+  #s4 .case { padding: 0 0 26px; overflow: hidden; }
+  #s4 .case img { width: 100%; display: block; border-bottom: 2px solid #eee; }
+  #s4 .case .t { padding: 22px 26px 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
+  #s4 .case .d { padding: 10px 26px 0; font-size: 23px; line-height: 1.38; color: #33363C; }
+  #s4 .case .v { padding: 16px 26px 0; }
+  #s4 .case .v .stamp { font-size: 26px; border-width: 5px; padding: 8px 16px 4px; transform: rotate(-4deg); }
+  #s4 .case .sig { font-size: 20px; font-weight: 700; color: var(--muted); margin-left: 14px; }
+
+  /* 5 results */
+  #s5 table { border-collapse: collapse; font-size: 28px; margin-top: 34px; width: 960px; }
+  #s5 th { text-align: right; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 14px 18px; font-weight: 800; }
+  #s5 th:first-child, #s5 td:first-child { text-align: left; padding-left: 0; }
+  #s5 td { text-align: right; padding: 16px 0 16px 18px; border-top: 2px solid var(--line); font-weight: 600; }
+  #s5 tr.gate td { font-weight: 900; color: var(--ok); background: rgba(30,127,67,.08); }
+  #s5 tr.gate td:first-child { padding-left: 14px; }
+  #s5 .chart { position: absolute; right: 110px; top: 200px; width: 620px; padding: 18px; }
+  #s5 .chart img { width: 100%; display: block; }
+  #s5 .chart .cap { font-size: 20px; color: var(--muted); font-weight: 600; margin-top: 8px; line-height: 1.35; }
+  #s5 #cord { position: absolute; left: 110px; top: 592px; width: 960px; }
+  #s5 #dmg { position: absolute; left: 110px; right: 110px; top: 830px; display: flex; align-items: center; gap: 70px; }
+  #s5 .bars .r { margin: 8px 0 !important; }
+  #s5 .bars .r { display: flex; align-items: center; margin: 14px 0; font-size: 24px; font-weight: 700; }
+  #s5 .bars .r .lab { width: 150px; }
+  #s5 .bars .r .bar { height: 42px; border-radius: 6px; margin-right: 14px; }
+  #s5 .bars .r .num { font-size: 34px; font-weight: 900; }
+
+  /* 6 honest */
+  #s6 .grid { display: grid; grid-template-columns: 860px 1fr; gap: 80px; margin-top: 40px; }
+  #s6 .abl .r { display: grid; grid-template-columns: 330px 1fr 90px; align-items: center; margin: 12px 0; font-size: 24px; font-weight: 700; }
+  #s6 .abl .bar { height: 34px; border-radius: 5px; }
+  #s6 .abl .n { text-align: right; font-size: 30px; font-weight: 900; }
+  #s6 .miss { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  #s6 .miss .m { padding: 16px 20px; border-left: 8px solid var(--bad); }
+  #s6 .miss .m .h { font-size: 19px; font-weight: 800; color: var(--muted); }
+  #s6 .miss .m .p { font-size: 24px; margin-top: 6px; }
+  #s6 .miss .m .p b { color: var(--bad); }
+
+  /* 7 close */
+  #s7 .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 44px; margin-top: 46px; }
+  #s7 .col { padding: 30px 32px; }
+  #s7 .col h3 { font-size: 32px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 18px; }
+  #s7 .col ul.b li { font-size: 24px; margin-bottom: 14px; padding-left: 28px; }
+  #s7 .col ul.b li::before { top: 11px; width: 11px; height: 11px; }
+  #s7 .bottom { position: absolute; left: 110px; right: 110px; bottom: 96px; display: flex; align-items: flex-end; justify-content: space-between; }
+  #s7 .qr { display: flex; gap: 40px; }
+  #s7 .qr div { text-align: center; font-size: 20px; font-weight: 700; color: var(--muted); }
+  #s7 .qr img { width: 170px; height: 170px; display: block; margin-bottom: 10px; border-radius: 10px; }
+  #s7 .tag { font-size: 64px; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="s" id="s1">
+  <div class="left">
+    <div class="kick">Patram Innovision Hackathon by BharatGen · Track 3: Zero silent errors</div>
+    <div class="name">Trust<br/>Gate</div>
+    <div class="sub">One decision for every field Patram reads:<br/>use it, check it, or admit there is no answer.</div>
+    <div class="stamps"><span class="stamp A">ACCEPT</span><span class="stamp R">REVIEW</span><span class="stamp X">ABSTAIN</span></div>
+    <div class="means"><div>use it as is</div><div>a person checks it</div><div>no usable answer</div></div>
+  </div>
+  <div class="team">
+    <div><div class="k">Team</div><div class="v">Beyond Logic</div></div>
+    <div><div class="k">Builder (solo)</div><div class="v">Neev Modh</div></div>
+    <div><div class="k">Model</div><div class="v">Patram 1.5-7B</div></div>
+  </div>
+  <div class="right">
+    <img class="shot" src="img/f67.5.jpg" alt="Blurred KYC form with ACCEPT and REVIEW stamps" />
+    <div class="stats">
+      <div><div class="n">47.8 → 2.8</div><div class="l">silent errors per 1,000 fields (raw Patram vs Trust Gate)</div></div>
+      <div><div class="n">99.7%</div><div class="l">accuracy on the answers it accepts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="s" id="s2">
+  <div class="kick">01 · The problem</div>
+  <h1>A confident wrong answer is the <span class="r">expensive</span> one.</h1>
+  <div class="grid">
+    <div>
+      <img class="shot" src="img/f18.8.jpg" style="width:1040px" alt="Patram reads 1990 instead of 1960; three prompts agree; record auto-approved" />
+      <div style="font-size:21px;color:var(--muted);font-weight:600;margin-top:14px">Real test page, real Patram output: the printed 1960 is read as 1990, three prompts agree, and the record goes straight in.</div>
+    </div>
+    <div>
+      <ul class="b">
+        <li>Patram reads Indian documents well: <b>95.2%</b> of the fields it answers are right.</li>
+        <li>But in back-office work the other 4.8% enter KYC, GST and bank systems <b>with no flag</b>.</li>
+        <li>On our stress set raw Patram accepted <b class="mono" style="color:var(--bad)">68</b> wrong values out of 1,423 fields.</li>
+        <li>On the blurriest pages, <b>600 in 1,000</b> accepted answers were wrong.</li>
+        <li>Asking three times is not enough: wrong readings often agree with each other.</li>
+      </ul>
+      <div class="callout"><b>Track 3 question:</b> which answers can we use without a person checking every one, and how do we prove it?</div>
+    </div>
+  </div>
+  <div class="foot"><span>Trust Gate · Beyond Logic</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="s" id="s3">
+  <div class="kick">02 · How it works</div>
+  <h1>Patram reads. <span class="g">Independent checks</span> decide.</h1>
+  <svg width="1700" height="740" viewBox="0 0 1700 740" style="margin-top:34px">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16181D"/></marker>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#16181D" flood-opacity=".13"/></filter>
+    </defs>
+    <!-- page -->
+    <g filter="url(#sh)"><rect x="0" y="200" width="200" height="270" rx="10" fill="#fff"/></g>
+    <image href="img/test-kyc_form-0001-blur3.png" x="12" y="212" width="176" height="246" preserveAspectRatio="xMidYMin slice"/>
+    <text x="100" y="510" text-anchor="middle" font-size="24" font-weight="800">Scanned page</text>
+    <text x="100" y="540" text-anchor="middle" font-size="19" fill="#5B5F66">form · invoice ·</text><text x="100" y="564" text-anchor="middle" font-size="19" fill="#5B5F66">receipt</text>
+    <line x1="210" y1="335" x2="290" y2="335" stroke="#16181D" stroke-width="4" marker-end="url(#ar)"/>
+    <!-- patram -->
+    <g filter="url(#sh)"><rect x="300" y="120" width="330" height="430" rx="16" fill="#16181D"/></g>
+    <text x="465" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Patram 1.5-7B</text>
+    <text x="465" y="202" text-anchor="middle" font-size="19" fill="#B9BDC4">BharatGen document VLM</text>
+    <g font-size="20" font-weight="700">
+      <rect x="330" y="230" width="270" height="62" rx="8" fill="#2A2D34"/><text x="350" y="258" fill="#fff">Read 1 · JSON, fixed keys</text><text x="350" y="282" fill="#B9BDC4" font-size="16" font-weight="600">strict schema</text>
+      <rect x="330" y="302" width="270" height="62" rx="8" fill="#2A2D34"/><text x="350" y="330" fill="#fff">Read 2 · Patram's own style</text><text x="350" y="354" fill="#B9BDC4" font-size="16" font-weight="600">key-value phrasing</text>
+      <rect x="330" y="374" width="270" height="62" rx="8" fill="#2A2D34"/><text x="350" y="402" fill="#fff">Read 3 · reworded, reversed</text><text x="350" y="426" fill="#B9BDC4" font-size="16" font-weight="600">keys in reverse order</text>
+      <rect x="330" y="446" width="270" height="62" rx="8" fill="#3A3020"/><text x="350" y="474" fill="#fff">Read 4 · full transcription</text><text x="350" y="498" fill="#E0B070" font-size="16" font-weight="600">used to screen the page</text>
+    </g>
+    <line x1="640" y1="335" x2="720" y2="335" stroke="#16181D" stroke-width="4" marker-end="url(#ar)"/>
+    <!-- signals -->
+    <g filter="url(#sh)"><rect x="730" y="0" width="560" height="700" rx="16" fill="#fff"/></g>
+    <text x="760" y="50" font-size="28" font-weight="900">The gate: 8 independent signals</text>
+    <g font-size="22" font-weight="800">
+      <g transform="translate(760,80)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#1E7F43"/><text x="56" y="30">Agreement across 3 reads</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">normalised majority vote; any split lowers the score</text></g>
+      <g transform="translate(760,156)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#1E7F43"/><text x="56" y="30">Checksums</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">Aadhaar Verhoeff · GSTIN mod-36 · PAN/IFSC/PIN formats</text></g>
+      <g transform="translate(760,232)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#1E7F43"/><text x="56" y="30">Cross-field rules</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">taxable + tax = total · dates valid · paise present</text></g>
+      <g transform="translate(760,308)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#1E7F43"/><text x="56" y="30">GSTIN role check</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">one GSTIN printed, two filled? whose is it → review</text></g>
+      <g transform="translate(760,384)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#C46A00"/><text x="56" y="30">Page-sharpness gate</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">blurred page: accept only checksum-verified values</text></g>
+      <g transform="translate(760,460)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#C46A00"/><text x="56" y="30">Injection screen</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">planted "ignore the form" text in the transcription</text></g>
+      <g transform="translate(760,536)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#C46A00"/><text x="56" y="30">Superseded-value screen</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">"Old GSTIN", "Previous total" are never the answer</text></g>
+      <g transform="translate(760,612)"><rect width="500" height="66" rx="8" fill="#F3F1EC"/><circle cx="30" cy="33" r="11" fill="#5F6368"/><text x="56" y="30">Model abstention</text><text x="56" y="54" font-size="17" font-weight="600" fill="#5B5F66">Patram may say "unclear"; no answer → abstain</text></g>
+    </g>
+    <line x1="1300" y1="335" x2="1380" y2="335" stroke="#16181D" stroke-width="4" marker-end="url(#ar)"/>
+    <!-- decisions -->
+    <g font-weight="900">
+      <rect x="1395" y="90" width="300" height="150" rx="14" fill="#fff" stroke="#1E7F43" stroke-width="6"/>
+      <text x="1545" y="150" text-anchor="middle" font-size="40" fill="#1E7F43" letter-spacing="3">ACCEPT</text>
+      <text x="1545" y="186" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">all reads agree and</text>
+      <text x="1545" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">no check fails</text>
+      <rect x="1395" y="262" width="300" height="150" rx="14" fill="#fff" stroke="#C46A00" stroke-width="6"/>
+      <text x="1545" y="322" text-anchor="middle" font-size="40" fill="#C46A00" letter-spacing="3">REVIEW</text>
+      <text x="1545" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">any hard check fails or</text>
+      <text x="1545" y="382" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">reads disagree</text>
+      <rect x="1395" y="434" width="300" height="150" rx="14" fill="#fff" stroke="#5F6368" stroke-width="6"/>
+      <text x="1545" y="494" text-anchor="middle" font-size="40" fill="#5F6368" letter-spacing="3">ABSTAIN</text>
+      <text x="1545" y="530" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">no answer or</text>
+      <text x="1545" y="554" text-anchor="middle" font-size="18" font-weight="700" fill="#5B5F66">agreement too low</text>
+    </g>
+    <text x="1545" y="640" text-anchor="middle" font-size="20" font-weight="700" fill="#5B5F66">every decision keeps</text>
+    <text x="1545" y="666" text-anchor="middle" font-size="20" font-weight="700" fill="#5B5F66">its reasons for the reviewer</text>
+  </svg>
+  <div class="foot"><span>Rule-based and auditable: no second model, no training. 35 unit tests.</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 CASES -->
+<section class="s" id="s4">
+  <div class="kick">03 · The checks in action (real pages, real Patram outputs)</div>
+  <h1>Three errors Patram made. <span class="g">Three catches.</span></h1>
+  <div class="cases">
+    <div class="card case">
+      <img src="img/f67.5.jpg" alt="Blurred form" />
+      <div class="t">Blurred KYC form</div>
+      <div class="d">The page is 0.1% as sharp as a clean form. Patram read the birth year 1960 as 1990, and all reads agreed. Only the Aadhaar number, proven by its Verhoeff checksum, is accepted.</div>
+      <div class="v"><span class="stamp R">REVIEW</span><span class="sig">page-sharpness gate</span></div>
+    </div>
+    <div class="card case">
+      <img src="img/f75.6.jpg" alt="GSTIN Q read as O" />
+      <div class="t">One letter in a GSTIN</div>
+      <div class="d">On a clean invoice Patram read the printed Q as an O. The text looks right to a person, but the GSTIN mod-36 check character no longer matches.</div>
+      <div class="v"><span class="stamp R">REVIEW</span><span class="sig">GSTIN checksum</span></div>
+    </div>
+    <div class="card case">
+      <img src="img/f91.8.jpg" alt="Cropped invoice" />
+      <div class="t">Cropped invoice</div>
+      <div class="d">Cropped 15% per side, the seller header is gone. Patram puts the buyer's GSTIN in the seller field. The checksum passes, but only one GSTIN is printed for two fields.</div>
+      <div class="v"><span class="stamp R">REVIEW</span><span class="sig">GSTIN role check</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Pages from our synthetic stress set (no real personal data). Screens from the submission video.</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 RESULTS -->
+<section class="s" id="s5">
+  <div class="kick">04 · Results on held-out data</div>
+  <h1>17× fewer silent errors, <span class="g">84% still automatic.</span></h1>
+  <table>
+    <tr><th>178 test pages · 1,423 fields</th><th>Accepted</th><th>Accuracy accepted</th><th>Silent errors / 1,000</th></tr>
+    <tr><td>Raw Patram (accept all)</td><td>99.2%</td><td>95.2%</td><td style="color:var(--bad)">47.8</td></tr>
+    <tr><td>Self-consistency (3 prompts)</td><td>95.0%</td><td>97.3%</td><td>25.3</td></tr>
+    <tr class="gate"><td>Trust Gate</td><td>83.9%</td><td>99.7%</td><td>2.8</td></tr>
+  </table>
+  <div class="card chart">
+    <img src="../figures/risk_coverage_test.png" alt="Risk-coverage curve" />
+    <div class="cap">Risk-coverage on test: error rate among accepted fields as more fields are accepted. Trust Gate (blue) stays lowest across coverage.</div>
+  </div>
+  <div id="cord">
+      <div style="font-size:30px;font-weight:900">Public benchmark: CORD-v2</div>
+      <div style="font-size:21px;color:var(--muted);font-weight:600;margin-top:4px">100 real receipts · nothing tuned on it · silent errors / 1,000</div>
+      <div class="bars">
+        <div class="r"><span class="lab">Raw Patram</span><span class="bar" style="width:300px;background:var(--bad)"></span><span class="num">106</span></div>
+        <div class="r"><span class="lab">Trust Gate</span><span class="bar" style="width:45px;background:var(--ok)"></span><span class="num">16</span></div>
+      </div>
+      <div style="font-size:21px;color:var(--muted);font-weight:600">Accuracy among accepted: 84.9% → 95.9%</div>
+  </div>
+  <div id="dmg">
+    <div style="width:520px">
+      <div style="font-size:30px;font-weight:900">Where it matters most: the hardest damage</div>
+      <div style="font-size:21px;color:var(--muted);font-weight:600;margin-top:4px">silent errors per 1,000 fields on that damage type, raw → gate</div>
+    </div>
+      <div style="display:flex;gap:70px">
+        <div><div class="big" style="font-size:64px"><span style="color:var(--bad)">600</span> → <span style="color:var(--ok)">18</span></div><div style="font-size:22px;font-weight:700;margin-top:6px">heavy blur</div></div>
+        <div><div class="big" style="font-size:64px"><span style="color:var(--bad)">143</span> → <span style="color:var(--ok)">36</span></div><div style="font-size:22px;font-weight:700;margin-top:6px">15% crop</div></div>
+        <div><div class="big" style="font-size:64px"><span style="color:var(--bad)">18.8</span> → <span style="color:var(--ok)">0</span></div><div style="font-size:22px;font-weight:700;margin-top:6px">clean pages</div></div>
+      </div>
+  </div>
+  <div class="foot"><span>Full run on Kaggle 2× T4 (free): 14.5 s per Patram call, ~5.5 h. Raw outputs committed in the repo.</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 HONEST -->
+<section class="s" id="s6">
+  <div class="kick">05 · What each check buys, and where it still fails</div>
+  <h1>Every check counts. <span class="o">4 errors still pass.</span></h1>
+  <div class="grid">
+    <div>
+      <div style="font-size:28px;font-weight:900">Remove one check, re-score the test set</div>
+      <div style="font-size:21px;color:var(--muted);font-weight:600;margin:4px 0 18px">silent errors per 1,000 fields (lower is better)</div>
+      <div class="abl">
+        <div class="r"><span>Full Trust Gate</span><span class="bar" style="width:25px;background:var(--ok)"></span><span class="n">2.8</span></div>
+        <div class="r"><span>without checksums/formats</span><span class="bar" style="width:88px;background:var(--bad)"></span><span class="n">9.8</span></div>
+        <div class="r"><span>without sharpness gate</span><span class="bar" style="width:88px;background:var(--bad)"></span><span class="n">9.8</span></div>
+        <div class="r"><span>without cross-field rules</span><span class="bar" style="width:38px;background:var(--rv)"></span><span class="n">4.2</span></div>
+        <div class="r"><span>without agreement</span><span class="bar" style="width:32px;background:var(--rv)"></span><span class="n">3.5</span></div>
+        <div class="r"><span>Raw Patram</span><span class="bar" style="width:430px;background:#8B8F96"></span><span class="n">47.8</span></div>
+      </div>
+      <div style="font-size:22px;line-height:1.4;margin-top:22px;color:#33363C">Planted prompt injections: <b>0% attack success</b>, even for raw Patram. The screen is a safety net; it costs 1.6 points of coverage.</div>
+    </div>
+    <div>
+      <div style="font-size:28px;font-weight:900">The 4 wrong answers still accepted</div>
+      <div class="miss">
+        <div class="card m"><div class="h">Date of birth · cropped</div><div class="p mono">09/0<b>7</b>/1961</div><div class="h" style="margin-top:4px">printed 09/01/1961</div></div>
+        <div class="card m"><div class="h">Date of birth · cropped</div><div class="p mono"><b>27</b>/11/1986</div><div class="h" style="margin-top:4px">printed 02/11/1986</div></div>
+        <div class="card m"><div class="h">Bank IFSC · skewed</div><div class="p mono">CQGS0XPX<b>L</b>LP</div><div class="h" style="margin-top:4px">printed CQGS0XPXXLP</div></div>
+        <div class="card m"><div class="h">Seller PIN · blurred</div><div class="p mono">1100<b>6</b>2</div><div class="h" style="margin-top:4px">printed 110092</div></div>
+      </div>
+      <ul class="b" style="margin-top:28px">
+        <li style="font-size:23px">Dates, IFSC and PIN codes have no checksum: a clean-looking misread passes.</li>
+        <li style="font-size:23px">Honest numbers: the version frozen before the full run scored <b>4.9</b>; the final gate, after two checks found on dev failures, scores <b>2.8</b>. Both are reported.</li>
+        <li style="font-size:23px">CORD coverage is low (39%): the gate sends most receipt fields to a person.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Failure analysis in the 2-page write-up and docs/RESULTS.md</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 CLOSE -->
+<section class="s" id="s7">
+  <div class="kick">06 · Use it, and what comes next</div>
+  <h1>Built for Bharat's paperwork. <span class="g">Ready to plug in.</span></h1>
+  <div class="cols">
+    <div class="card col">
+      <h3>Where it fits</h3>
+      <ul class="b">
+        <li>Bank KYC onboarding: Aadhaar, PAN, IFSC, PIN</li>
+        <li>GST invoice intake for accounts payable</li>
+        <li>Any Patram pipeline: a drop-in layer after the model</li>
+        <li>Reviewers see only the 16% that need them, with reasons</li>
+      </ul>
+    </div>
+    <div class="card col">
+      <h3>Why it is credible</h3>
+      <ul class="b">
+        <li>Held-out test plus a public benchmark (CORD-v2)</li>
+        <li>Frozen version reported next to the final one</li>
+        <li>Every Patram output and score is in the repo</li>
+        <li>Free to reproduce: Kaggle 2× T4, cached outputs, 35 tests</li>
+      </ul>
+    </div>
+    <div class="card col">
+      <h3>Next steps</h3>
+      <ul class="b">
+        <li>Per-field thresholds tuned to each business's cost of an error</li>
+        <li>Checks for Indic-script names and addresses</li>
+        <li>Learn from reviewer corrections</li>
+        <li>More document types: cheques, land records, prescriptions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom">
+    <div>
+      <div class="tag">Patram reads the page.<br/>Trust Gate decides <span style="color:var(--ok)">what you can trust.</span></div>
+      <div style="font-size:24px;font-weight:700;color:var(--muted);margin-top:18px">Team Beyond Logic · Neev Modh (solo) · Nirma University</div>
+    </div>
+    <div class="qr">
+      <div><img src="img/qr-repo.svg" alt="QR to GitHub repo" />github.com/neevmodh/trust-gate</div>
+      <div><img src="img/qr-demo.svg" alt="QR to live demo" />Live demo</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
