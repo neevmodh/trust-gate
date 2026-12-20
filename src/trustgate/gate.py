@@ -69,6 +69,8 @@ def decide(f: FieldInput, cfg: GateConfig = GateConfig()) -> Decision:
         return Decision(ABSTAIN, None, 0.0, ["no answer"])
 
     value, votes = Counter(answered).most_common(1)[0]
+    if f.kind in ("text", "int", "date"):  # report as printed, compare normalised
+        value = next(str(c).strip() for c, n in zip(f.candidates, norm) if n == value)
     agreement = votes / len(norm)
     score = agreement
     hard_block = False
@@ -83,7 +85,7 @@ def decide(f: FieldInput, cfg: GateConfig = GateConfig()) -> Decision:
         score *= 0.5
         hard_block = True
 
-    ok = validators.validate_field(f.kind, value) if f.validate else None
+    ok = validators.validate_field(f.kind, normalise(value, f.kind)) if f.validate else None
     if ok is False:
         reasons.append(f"{f.kind} failed format/checksum")
         hard_block = True

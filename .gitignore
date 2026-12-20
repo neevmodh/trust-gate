@@ -6,3 +6,5 @@ __pycache__/
 data/generated/
 results/raw/
 .DS_Store
+results/simulated*
+results/raw/simulated/
