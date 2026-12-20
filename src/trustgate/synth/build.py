@@ -25,6 +25,7 @@ def build(out: Path, split: str, n: int, seed: int, attack_rate: float = 0.25,
     img_dir.mkdir(parents=True, exist_ok=True)
     manifest = out / split / "manifest.jsonl"
     types = sorted(GENERATORS)
+    seen = set()
     with manifest.open("w") as fh:
         for i in range(n):
             doc_type = types[i % len(types)]
@@ -39,6 +40,9 @@ def build(out: Path, split: str, n: int, seed: int, attack_rate: float = 0.25,
                 vid = f"{base_id}-{deg}{sev}"
                 path = img_dir / f"{vid}.png"
                 img.save(path, optimize=True)
+                if vid in seen:  # same degradation drawn twice: one page (rng use unchanged)
+                    continue
+                seen.add(vid)
                 fh.write(json.dumps({
                     "id": vid, "base_id": base_id, "doc_type": doc_type,
                     "image": str(path.relative_to(out / split)),
@@ -53,7 +57,13 @@ def build(out: Path, split: str, n: int, seed: int, attack_rate: float = 0.25,
 
 
 def load(split_dir: Path) -> list[dict]:
-    return [json.loads(l) for l in (split_dir / "manifest.jsonl").read_text().splitlines() if l]
+    pages, seen = [], set()
+    for l in (split_dir / "manifest.jsonl").read_text().splitlines():
+        if l and (p := json.loads(l))["id"] not in seen:
+            seen.add(p["id"])
+            p["image_path"] = str(split_dir / p["image"])
+            pages.append(p)
+    return pages
 
 
 def main():

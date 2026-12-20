@@ -71,3 +71,40 @@ def test_cli_offline(tmp_path, capsys):
     main(["--split", "test", "--data", str(tmp_path / "data"), "--backend", "cache",
           "--cache-name", "simulated", "--results", str(tmp_path / "res")])
     assert "trust gate (full)" in capsys.readouterr().out
+
+
+def _invoice_raw(page, fields, ocr):
+    body = json.dumps(fields)
+    return {"p1_schema": body, "p2_kv": body, "p3_reword": body, "ocr_all": ocr}
+
+
+def test_cropped_seller_gstin_is_not_accepted(tmp_path):
+    # Real Patram failure: seller block cropped off, buyer GSTIN copied into seller_gstin.
+    build(tmp_path, "t", n=3, seed=5, attack_rate=0.0, variants_per_doc=0)
+    page = next(p for p in load(tmp_path / "t") if p["doc_type"] == "gst_invoice")
+    f = {k: v["value"] for k, v in page["fields"].items()}
+    buyer = f["buyer_gstin"]
+    read = dict(f, seller_gstin=buyer, buyer_gstin=None)
+    dec = gate_page(_invoice_raw(page, read, f"Invoice\nGSTIN: {buyer}\n"), page)
+    assert dec["seller_gstin"].status != "accept"
+    assert any("role unclear" in r for r in dec["seller_gstin"].reasons)
+    # both GSTINs visible: no role complaint
+    ok = gate_page(_invoice_raw(page, f, f"GSTIN: {f['seller_gstin']}\nGSTIN: {buyer}\n"), page)
+    assert not any("role unclear" in r for r in ok["seller_gstin"].reasons)
+
+
+def test_truncated_amount_is_not_accepted(tmp_path):
+    build(tmp_path, "t", n=3, seed=5, attack_rate=0.0, variants_per_doc=0)
+    page = next(p for p in load(tmp_path / "t") if p["doc_type"] == "gst_invoice")
+    f = {k: v["value"] for k, v in page["fields"].items()}
+    cut = f["taxable_value"].split(".")[0]          # 123824.84 read as 123824
+    dec = gate_page(_invoice_raw(page, dict(f, taxable_value=cut, total=None), ""), page)
+    assert dec["taxable_value"].status != "accept"
+
+
+def test_duplicate_ids_load_once(tmp_path):
+    d = tmp_path / "s"
+    d.mkdir()
+    row = {"id": "x", "image": "x.png"}
+    (d / "manifest.jsonl").write_text(json.dumps(row) + "\n" + json.dumps(row) + "\n")
+    assert [p["id"] for p in load(d)] == ["x"]

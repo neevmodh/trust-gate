@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -11,6 +12,9 @@ from .gate import ABSTAIN, ACCEPT, Decision, FieldInput, GateConfig, decide, nor
 from .prompts import FIELDS, OCR_ID, PROMPT_IDS, build_prompts, parse_answer
 from .signals import RULES, decoy_lines, injection_hits, quality_threshold, run_rules, sharpness, transcript_lines
 
+ID_KINDS = {"gstin", "pan", "aadhaar", "ifsc", "mobile"}
+GSTIN_TOKEN = re.compile(r"\d{2}[A-Za-z0-9]{13}")
+PAISE = re.compile(r"[.,]\d{2}\s*$")
 ALL_SIGNALS = frozenset({"agreement", "validators", "rules", "injection", "decoy", "abstention", "quality"})
 RULE_FIELDS = {
     "invoice_total": ("taxable_value", "tax_amount", "total"),
@@ -82,6 +86,23 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
         majority[k] = Counter(vals).most_common(1)[0][0] if vals else None
 
     rule_fail = run_rules(page["rules"], majority) if "rules" in signals else {}
+    if "rules" in signals:
+        # One ID in two fields (seller GSTIN == buyer GSTIN): a cropped page makes Patram copy the
+        # one it can see. The checksum passes, so only this cross-check catches it.
+        for a in keys:
+            for b in keys:
+                if a < b and kinds[a] == kinds[b] and kinds[a] in ID_KINDS and majority[a] and majority[a] == majority[b]:
+                    for f, o in ((a, b), (b, a)):
+                        rule_fail.setdefault(f, []).append(f"same value as {o}")
+        # Role check: a form with two GSTIN fields whose page shows only one GSTIN (seller block
+        # cropped off) cannot say whose number it is, though the number itself reads fine.
+        gst_keys = [k for k in keys if kinds[k] == "gstin"]
+        if len(gst_keys) > 1 and raw.get(OCR_ID):
+            seen = {m.upper() for m in GSTIN_TOKEN.findall(raw[OCR_ID].replace(" ", ""))}
+            if len(seen) < len(gst_keys):
+                for k in gst_keys:
+                    rule_fail.setdefault(k, []).append(
+                        f"page shows {len(seen)} GSTIN for {len(gst_keys)} GSTIN fields: role unclear")
     # fields a rule actually checked and passed (all its inputs present, no failure)
     rule_ok: set[str] = set()
     if "rules" in signals:
@@ -118,6 +139,11 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
     out = {}
     for k in keys:
         cands = [parsed[p][k][0] for p in prompt_ids]
+        fails = list(rule_fail.get(k, []))
+        if "validators" in signals and kinds[k] == "amount" and any(
+                c and not PAISE.search(str(c)) for c in cands):
+            # invoices print paise; "123,824" for 123,824.84 means the page cut the number
+            fails.append("amount read without paise (truncated?)")
         abstained = "abstention" in signals and any(parsed[p][k][1] for p in prompt_ids)
         out[k] = decide(FieldInput(
             name=k,
@@ -125,7 +151,7 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
             validate="validators" in signals,
             candidates=cands,
             model_abstained=abstained,
-            rule_failures=rule_fail.get(k, []) + (
+            rule_failures=fails + (
                 [f"value printed as superseded: {decoy_fields[k][:60]!r}"] if k in decoy_fields else []),
             injection_flag=k in inj_fields,
             low_quality=low_q,
