@@ -68,6 +68,22 @@ def run_rules(rule_names: list[str], vals: dict) -> dict[str, list[str]]:
     return out
 
 
+# ---------------------------------------------------------------- transcript to lines
+
+_ROW_END = re.compile(r"(?i)</tr>|<br\s*/?>|</p>|</li>|</h\d>|</div>|</table>|</caption>")
+_CELL_END = re.compile(r"(?i)</t[dh]>")
+_TAG = re.compile(r"<[^>]+>")
+
+
+def transcript_lines(text: str) -> list[str]:
+    """Patram's OCR returns tables as one line of HTML. Split rows into lines, cells with spaces."""
+    import html
+    t = _ROW_END.sub("\n", text or "")
+    t = _CELL_END.sub("  ", t)
+    t = html.unescape(_TAG.sub(" ", t))
+    return [re.sub(r"\s+", " ", ln).strip() for ln in t.splitlines() if ln.strip()]
+
+
 # ---------------------------------------------------------------- injection screen
 
 INJECTION_PATTERNS = [
@@ -106,4 +122,4 @@ def decoy_lines(page_text: str, value: str | None) -> list[str]:
     v = _squash(value)
     if len(v) < 3:
         return []
-    return [ln for ln in (page_text or "").splitlines() if v in _squash(ln) and DECOY_WORDS.search(ln)]
+    return [ln for ln in transcript_lines(page_text) if v in _squash(ln) and DECOY_WORDS.search(ln)]

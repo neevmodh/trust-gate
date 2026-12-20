@@ -40,3 +40,13 @@ def test_build_split(tmp_path):
     rows = load(tmp_path / "dev")
     assert len(rows) == 12
     assert (tmp_path / "dev" / rows[0]["image"]).exists()
+
+
+def test_html_table_rows_are_separate_lines():
+    from trustgate.signals import decoy_lines, transcript_lines
+    ocr = ("Invoice\n<table><tr><th>Item</th><th>Amt</th></tr><tr><td>Grand Total (Rs.):</td><td>52,269.89</td>"
+           "</tr><tr><td>Previous balance:</td><td>52,753.95</td></tr></table>")
+    lines = transcript_lines(ocr)
+    assert "Grand Total (Rs.): 52,269.89" in lines
+    assert decoy_lines(ocr, "52269.89") == []
+    assert decoy_lines(ocr, "52753.95") == ["Previous balance: 52,753.95"]

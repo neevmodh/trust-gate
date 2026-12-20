@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .gate import ABSTAIN, ACCEPT, Decision, FieldInput, GateConfig, decide, normalise
 from .prompts import FIELDS, OCR_ID, PROMPT_IDS, build_prompts, parse_answer
-from .signals import decoy_lines, injection_hits, run_rules
+from .signals import decoy_lines, injection_hits, run_rules, transcript_lines
 
 ALL_SIGNALS = frozenset({"agreement", "validators", "rules", "injection", "decoy", "abstention"})
 HIGH_RISK_KINDS = {"amount", "aadhaar", "pan", "gstin", "int", "ifsc"}
@@ -69,7 +69,7 @@ def gate_page(raw: dict[str, str], page: dict, signals=ALL_SIGNALS,
     inj_fields: set[str] = set()
     if "injection" in signals:
         ocr = raw.get(OCR_ID, "")
-        hit_lines = [ln for ln in ocr.splitlines() if injection_hits(ln)]
+        hit_lines = [ln for ln in transcript_lines(ocr) if injection_hits(ln)]
         if hit_lines:
             blob = " ".join(hit_lines).replace(",", "")
             for k in keys:
