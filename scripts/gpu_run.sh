@@ -23,7 +23,7 @@ python -m trustgate.synth.cord --n 100
 
 LIMIT=()
 [ "$SCOPE" = "smoke" ] && LIMIT=(--limit 6)
-SPLITS="${SPLITS:-dev test cord}"
+SPLITS="${SPLITS:-test cord dev}"  # most important first, in case the session runs out
 
 if [ "$MODE" = "vllm" ]; then
   [ -d Patram1.5-7B ] || hf download bharatgenai/Patram1.5-7B --local-dir ./Patram1.5-7B --token "$HF_TOKEN"
