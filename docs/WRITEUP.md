@@ -1,7 +1,7 @@
 # Trust Gate: zero silent errors for Patram 1.5
 
 Patram Innovision Hackathon by BharatGen · Track 3, Zero silent errors · Neev Modh (Nirma University)
-Code and data: https://github.com/neevmodh/trust-gate
+Code and data: https://github.com/neevmodh/trust-gate · Live demo: https://neevmodh.github.io/trust-gate/demo/
 
 ## Problem
 

@@ -10,7 +10,7 @@ accepted fields** against **the share sent to a person**.
 **Result on 1,423 test fields read by Patram 1.5:** silent errors fall from 47.8 to **2.8 per 1,000
 fields** (17x fewer) while **83.9%** of fields are still accepted with no person involved.
 Details: [docs/RESULTS.md](docs/RESULTS.md) · write-up: [docs/WRITEUP.md](docs/WRITEUP.md) ·
-demo: [docs/demo/index.html](docs/demo/index.html) · design: [APPROACH.md](APPROACH.md).
+live demo: [neevmodh.github.io/trust-gate/demo](https://neevmodh.github.io/trust-gate/demo/) · design: [APPROACH.md](APPROACH.md).
 
 ![risk vs coverage](docs/figures/risk_coverage_test.png)
 
