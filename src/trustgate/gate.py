@@ -23,6 +23,9 @@ def normalise(value: str | None, kind: str = "text") -> str | None:
     if kind == "amount":
         amt = validators.parse_amount(v)
         return f"{amt:.2f}" if amt is not None else v
+    if kind == "price":  # receipt prices: '60.000', '60,000', 'Rp 60000' -> '60000'
+        d = re.sub(r"\D", "", v)
+        return d.lstrip("0") or "0" if d else v
     if kind == "int":
         m = re.match(r"\s*0*(\d+)", v)
         return m.group(1) if m else v

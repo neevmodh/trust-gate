@@ -19,10 +19,18 @@ DOC_LABEL = {
     "gst_invoice": "GST tax invoice",
     "marksheet": "school marksheet",
     "kyc_form": "bank account opening (KYC) form",
+    "cord_receipt": "shop receipt",
 }
 
 # Two independent wordings per field, so P1 and P3 do not share phrasing.
 FIELDS = {
+    "cord_receipt": {
+        "total_price": ("total amount of the bill", "the final total the customer has to pay"),
+        "subtotal_price": ("subtotal before tax and service", "the subtotal printed above the total"),
+        "tax_price": ("tax amount", "the tax charged, if printed"),
+        "cash_price": ("cash paid by the customer", "the amount of cash handed over"),
+        "change_price": ("change returned", "the change given back to the customer"),
+    },
     "gst_invoice": {
         "seller_gstin": ("GSTIN of the seller (issuer) printed at the top",
                          "the 15-character GST number of the business that issued this invoice"),

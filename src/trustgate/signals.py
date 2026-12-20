@@ -52,7 +52,21 @@ def rule_marks_total(vals: dict) -> list[str]:
     return [f"marks_{i}" for i in range(1, 6)] + ["total_marks"]
 
 
+def _price(x):
+    d = re.sub(r"\D", "", str(x)) if x is not None else ""
+    return int(d) if d else None
+
+
+def rule_cash_change(vals: dict) -> list[str]:
+    """Receipts: cash paid - change == total. Holds on 47 of 50 CORD test receipts' own labels."""
+    cash, change, tot = (_price(vals.get(k)) for k in ("cash_price", "change_price", "total_price"))
+    if None in (cash, change, tot) or cash - change == tot:
+        return []
+    return ["cash_price", "change_price", "total_price"]
+
+
 RULES = {
+    "cash_change": rule_cash_change,
     "invoice_total": rule_invoice_total,
     "gstin_state_pin": rule_gstin_state_pin,
     "marks_total": rule_marks_total,

@@ -15,21 +15,24 @@ else
 fi
 
 # Same seeds as the paper trail in APPROACH.md, so data is identical everywhere.
-python -m trustgate.synth.build --split dev  --n 60  --seed 1
-python -m trustgate.synth.build --split test --n 120 --seed 2
+# Sizes fit the free Kaggle budget (~14 s per Patram call on 2x T4, 4 calls per page):
+# dev 90 pages + test 180 pages + CORD 100 receipts = 370 pages, about 6 GPU hours.
+python -m trustgate.synth.build --split dev  --n 30 --seed 1
+python -m trustgate.synth.build --split test --n 60 --seed 2
+python -m trustgate.synth.cord --n 100
 
 LIMIT=()
 [ "$SCOPE" = "smoke" ] && LIMIT=(--limit 6)
+SPLITS="${SPLITS:-dev test cord}"
 
 if [ "$MODE" = "vllm" ]; then
   [ -d Patram1.5-7B ] || hf download bharatgenai/Patram1.5-7B --local-dir ./Patram1.5-7B --token "$HF_TOKEN"
   bash ./Patram1.5-7B/vllm_patch/launch_vllm.sh 0 8000 ./Patram1.5-7B
   echo "waiting for vLLM..."; until curl -sf localhost:8000/v1/models >/dev/null; do sleep 10; done
-  python -m trustgate.eval --split dev  --backend vllm "${LIMIT[@]}"
-  python -m trustgate.eval --split test --backend vllm "${LIMIT[@]}"
+  for s in $SPLITS; do python -m trustgate.eval --split "$s" --backend vllm "${LIMIT[@]}"; done
 else
-  python -m trustgate.eval --split dev  --backend hf "${LIMIT[@]}"
-  python -m trustgate.eval --split test --backend hf "${LIMIT[@]}"
+  # one process, model loaded once, all splits
+  python -m trustgate.eval --splits $SPLITS --backend hf "${LIMIT[@]}"
 fi
 
 echo "Raw Patram outputs are in results/raw/patram/. Copy that folder back and commit it:"

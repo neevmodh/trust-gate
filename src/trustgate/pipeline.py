@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -20,20 +21,29 @@ class RawCache:
     def __init__(self, path: Path):
         self.path = path
         self.data: dict[tuple[str, str], str] = {}
+        self.seconds: list[float] = []
         if path.exists():
             for line in path.read_text().splitlines():
                 if line:
                     r = json.loads(line)
                     self.data[(r["id"], r["prompt_id"])] = r["output"]
+                    if r.get("seconds") is not None:
+                        self.seconds.append(r["seconds"])
+
+    def mean_seconds(self):
+        return round(sum(self.seconds) / len(self.seconds), 2) if self.seconds else None
 
     def get(self, pid, prompt_id):
         return self.data.get((pid, prompt_id))
 
-    def put(self, pid, prompt_id, output):
+    def put(self, pid, prompt_id, output, seconds=None):
         self.data[(pid, prompt_id)] = output
+        if seconds is not None:
+            self.seconds.append(seconds)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a") as fh:
-            fh.write(json.dumps({"id": pid, "prompt_id": prompt_id, "output": output}) + "\n")
+        with self.path.open("a") as fh:  # appended per call: a killed session loses nothing
+            fh.write(json.dumps({"id": pid, "prompt_id": prompt_id, "output": output,
+                                 "seconds": seconds}) + "\n")
 
 
 def run_page(backend, page: dict, cache: RawCache | None, rerun: bool = False) -> dict[str, str]:
@@ -44,9 +54,10 @@ def run_page(backend, page: dict, cache: RawCache | None, rerun: bool = False) -
         if cached is None:
             if backend is None:
                 raise RuntimeError(f"no cached output for {page['id']}/{pid} and no backend")
+            t0 = time.time()
             cached = backend.generate(page, pid, prompts[pid])
             if cache is not None:
-                cache.put(page["id"], pid, cached)
+                cache.put(page["id"], pid, cached, round(time.time() - t0, 2))
         out[pid] = cached
     return out
 
