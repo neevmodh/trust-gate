@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #hk-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .hk-paper { position: absolute; left: 90px; top: 165px; width: 1240px; height: 750px; overflow: hidden; background: #fff;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08); border-radius: 4px; }
+    .hk-paper img { position: absolute; left: 0; top: -40px; width: 1240px; height: 1754px; }
+    #hk-circle { position: absolute; left: 0; top: 0; width: 1240px; height: 750px; }
+    #hk-truth { position: absolute; left: 650px; top: 186px; padding: 12px 18px 14px; background: #fff; border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18); border-left: 6px solid #1E7F43; }
+    #hk-truth .lab { font-size: 28px; font-weight: 700; color: #1E7F43; margin-bottom: 6px; }
+    #hk-truth .snip { width: 176px; height: 40px; background: url(assets/img/test-kyc_form-0001-clean0.png) -428px -240px / 1240px 1754px no-repeat; }
+    .hk-slip { position: absolute; left: 1262px; width: 560px; padding: 16px 22px 18px; background: #fff; border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.16); }
+    .hk-slip .h { font-size: 28px; font-weight: 700; color: #5B5F66; margin-bottom: 8px; }
+    .hk-slip .v { font-family: "JetBrains Mono", monospace; font-size: 28px; white-space: nowrap; }
+    .hk-slip .v b { color: #C62828; font-weight: 700; }
+    #hk-agree { position: absolute; left: 1262px; top: 700px; font-size: 40px; font-weight: 900; letter-spacing: -0.02em; }
+    #hk-rec { position: absolute; left: 230px; top: 838px; width: 1460px; height: 168px; background: #fff; border-radius: 8px;
+      box-shadow: 0 -6px 30px rgba(0,0,0,.18); padding: 22px 34px; border-top: 8px solid #16181D; }
+    #hk-rec .t { font-size: 28px; font-weight: 700; color: #5B5F66; }
+    #hk-rec .row { display: flex; gap: 70px; margin-top: 16px; align-items: baseline; }
+    #hk-rec .f { font-size: 28px; color: #5B5F66; }
+    #hk-rec .val { font-family: "JetBrains Mono", monospace; font-size: 34px; color: #16181D; margin-top: 2px; }
+    #hk-read { position: absolute; left: 404px; top: 128px; padding: 8px 14px; background: #C62828; color: #fff; border-radius: 6px;
+      font-size: 28px; font-weight: 700; white-space: nowrap; }
+    #hk-read span { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+    #hk-scan { position: absolute; left: 0; top: 0; width: 1240px; height: 90px;
+      background: linear-gradient(180deg, rgba(22,24,29,0) 0%, rgba(22,24,29,.07) 80%, rgba(22,24,29,.55) 100%); }
+    #hk-chip { position: absolute; left: 1430px; top: 96px; padding: 12px 22px; background: #16181D; color: #fff; border-radius: 8px;
+      font-size: 28px; font-weight: 700; }
+    #hk-dobcell { position: relative; padding: 0 8px; border-radius: 4px; }
+    #hk-dobbox { position: absolute; inset: -6px -4px; border: 4px solid #C62828; border-radius: 6px; }
+    #hk-auto { font-size: 30px; font-weight: 700; color: #16181D; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-cam">
+      <div class="hk-paper" id="hk-paper">
+        <img src="assets/img/test-kyc_form-0001-blur3.png" alt="" /><img id="hk-clean" src="assets/img/test-kyc_form-0001-clean0.png" alt="" />
+        <svg id="hk-circle" viewBox="0 0 1240 750">
+          <path id="hk-ring" d="M 600 205 C 560 186 440 188 418 206 C 398 224 420 248 470 252 C 540 258 618 250 620 226 C 621 212 600 200 572 198"
+            fill="none" stroke="#C62828" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" />
+        </svg>
+        <div id="hk-scan"></div>
+        <div id="hk-read">Patram read <span>26/06/1990</span></div>
+        <div id="hk-truth"><div class="lab">On the clean page</div><div class="snip"></div></div>
+      </div>
+    </div>
+    <div id="hk-chip">Patram 1.5</div>
+    <div class="hk-slip" id="hk-s1" style="top:190px"><div class="h">Prompt 1 · JSON with fixed keys</div><div class="v">"date_of_birth": "<b>26/06/1990</b>"</div></div>
+    <div class="hk-slip" id="hk-s2" style="top:356px"><div class="h">Prompt 2 · Patram key-value style</div><div class="v">"Date of birth": "<b>26/06/1990</b>"</div></div>
+    <div class="hk-slip" id="hk-s3" style="top:522px"><div class="h">Prompt 3 · reworded, reversed order</div><div class="v">"date_of_birth": "<b>26/06/1990</b>"</div></div>
+    <div id="hk-agree">3 of 3 agree</div>
+    <div id="hk-rec">
+      <div class="t">Core banking · customer record</div>
+      <div class="row">
+        <div><div class="f">Name</div><div class="val">Fatima Verma</div></div>
+        <div><div class="f">Date of birth</div><div class="val"><span id="hk-dobcell"><span id="hk-dobtxt">26/06/1990</span><span id="hk-dobbox"></span></span></div></div>
+        <div><div class="f">KYC</div><div id="hk-auto">Auto-approved</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // camera: tight on the form, push to the DOB row, pull back to make room
+      tl.fromTo("#hk-cam", { x: 220, y: -76, scale: 1.45 }, { x: 220, y: -76, scale: 1.45, duration: 0.01 }, 0);
+      tl.to("#hk-cam", { x: -121.8, y: -156.6, scale: 1.8, duration: 1.1, ease: "power2.inOut" }, 5.2);
+      tl.fromTo("#hk-clean", { opacity: 1 }, { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 2.0);
+      tl.fromTo("#hk-chip", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.95);
+      tl.to("#hk-chip", { opacity: 0, duration: 0.3, ease: "power3.in" }, 10.2);
+      tl.fromTo("#hk-scan", { y: -90, opacity: 1 }, { y: 700, duration: 2.6, ease: "none" }, 4.0);
+      tl.to("#hk-scan", { opacity: 0, duration: 0.2 }, 6.6);
+      tl.fromTo("#hk-read", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 7.2);
+      tl.to("#hk-ring", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: "power2.out" }, 7.0);
+      tl.fromTo("#hk-truth", { opacity: 0, x: 30, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 8.95);
+      tl.to("#hk-cam", { x: -12.8, y: -1.8, scale: 0.92, duration: 1.3, ease: "power2.inOut" }, 10.5);
+      ["#hk-s1", "#hk-s2", "#hk-s3"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, x: 80, rotation: 2 }, { opacity: 1, x: 0, rotation: i === 1 ? -0.6 : 0.4, duration: 0.6, ease: "expo.out" }, 13.15 + i * 0.7);
+      });
+      tl.fromTo("#hk-agree", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 14.85);
+      tl.fromTo("#hk-rec", { y: 260 }, { y: 0, duration: 0.7, ease: "expo.out" }, 16.95);
+      tl.fromTo("#hk-dobtxt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 17.45);
+      tl.fromTo("#hk-auto", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 17.9);
+      tl.fromTo("#hk-dobbox", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 18.6);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

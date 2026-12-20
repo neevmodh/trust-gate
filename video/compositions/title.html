@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #tt-wipe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #16181D; }
+    #tt-eye { position: absolute; left: 164px; top: 230px; font-size: 40px; font-weight: 700; color: #5B5F66; }
+    #tt-q { position: absolute; left: 160px; top: 330px; font-size: 104px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; }
+    #tt-q .w { display: inline-block; margin-right: 0.24em; }
+    #tt-q .k { color: #C46A00; }
+    #tt-name { position: absolute; left: 152px; top: 210px; font-size: 200px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+    #tt-name .l { display: inline-block; }
+    #tt-sub { position: absolute; left: 164px; top: 450px; font-size: 44px; font-weight: 400; color: #5B5F66; }
+    .tt-st { position: absolute; top: 640px; text-align: left; }
+    .stamp { display: inline-block; border: 8px solid currentColor; border-radius: 12px; padding: 12px 30px 8px; font-size: 70px; font-weight: 900;
+      letter-spacing: 0.08em; line-height: 1; mix-blend-mode: multiply; }
+    .tt-mean { font-size: 36px; color: #16181D; margin-top: 26px; padding-left: 8px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="tt-eye">Track 3 · Zero silent errors</div>
+    <div id="tt-q">
+      <span class="w">Which</span><span class="w">answers</span><span class="w">can</span><span class="w">we</span><span class="w">use</span><br />
+      <span class="w">without</span><span class="w">a</span><span class="w k">person</span><span class="w k">checking?</span>
+    </div>
+    <div id="tt-name"><span class="l">T</span><span class="l">r</span><span class="l">u</span><span class="l">s</span><span class="l">t</span><span class="l">&nbsp;</span><span class="l">G</span><span class="l">a</span><span class="l">t</span><span class="l">e</span></div>
+    <div id="tt-sub">One decision for every field Patram reads</div>
+    <div class="tt-st" id="tt-a" style="left:170px"><div class="stamp" id="tt-a-s" style="color:#1E7F43">ACCEPT</div><div class="tt-mean">use it as is</div></div>
+    <div class="tt-st" id="tt-r" style="left:760px"><div class="stamp" id="tt-r-s" style="color:#C46A00">REVIEW</div><div class="tt-mean">a person checks it</div></div>
+    <div class="tt-st" id="tt-b" style="left:1340px"><div class="stamp" id="tt-b-s" style="color:#5F6368">ABSTAIN</div><div class="tt-mean">no usable answer</div></div>
+    <div id="tt-wipe"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ink panel whips off to the right, revealing the desk
+      tl.fromTo("#tt-wipe", { x: 0 }, { x: 1960, duration: 0.42, ease: "power3.in" }, 0.05);
+      tl.fromTo("#tt-eye", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0.45);
+      tl.to("#tt-eye", { opacity: 0, duration: 0.2, ease: "power3.in" }, 6.15);
+      const qt = [2.61, 2.86, 3.38, 3.62, 3.88, 4.3, 4.63, 4.73, 5.08];
+      document.querySelectorAll("#tt-q .w").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, qt[i] - 0.04);
+      });
+      tl.to("#tt-q", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 6.15);
+      document.querySelectorAll("#tt-name .l").forEach((l, i) => {
+        tl.fromTo(l, { opacity: 0.0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 6.4 + i * 0.045);
+      });
+      tl.fromTo("#tt-sub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 7.6);
+      [["#tt-a", 10.35, -7], ["#tt-r", 11.05, -4], ["#tt-b", 11.75, -9]].forEach(([id, t, r]) => {
+        tl.fromTo(id + "-s", { scale: 1.75, opacity: 0, rotation: r - 5 }, { scale: 1, opacity: 0.95, rotation: r, duration: 0.14, ease: "power4.in" }, t - 0.14);
+        tl.to(id + "-s", { rotation: r + 1.5, duration: 0.18, ease: "power2.out" }, t);
+        tl.fromTo(id + " .tt-mean", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, t + 0.12);
+      });
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,78 @@
+{
+ "voice": "da9659970e9d4250be76c3f628565bc7",
+ "lang": "en",
+ "lines": [
+  {
+   "id": "s01",
+   "text": "A customer form, blurred like a bad phone scan. Paatram one point five reads the date of birth as nineteen ninety. The truth is nineteen sixty."
+  },
+  {
+   "id": "s02",
+   "text": "Nothing looks wrong. The date is valid, and three different prompts give the same answer. A system that trusts agreement files it straight into a bank record."
+  },
+  {
+   "id": "s03",
+   "text": "This track asks one question. Which answers can we use, without a person checking every one?"
+  },
+  {
+   "id": "s04",
+   "text": "Trust Gate. Every field Paatram reads gets one of three labels. Accept. Review. Or abstain."
+  },
+  {
+   "id": "s05",
+   "text": "Paatram reads each page four times. Three differently worded prompts, in its own trained phrasing, and one full transcription."
+  },
+  {
+   "id": "s06",
+   "text": "Then every field faces checks. Do the prompts agree? Does the Aadhaar or G S T I N checksum hold? Does taxable value plus tax equal the total?"
+  },
+  {
+   "id": "s07",
+   "text": "Is there a hidden instruction on the page, or an old value posing as the current one? And is the page sharp enough to trust at all?"
+  },
+  {
+   "id": "s08",
+   "text": "This one is not. Only the Aadhaar number, proven by its checksum, is accepted. The birth year goes to a person."
+  },
+  {
+   "id": "s09",
+   "text": "Even on a clean invoice, Paatram misreads one letter of the buyer's G S T I N. The checksum fails. Review."
+  },
+  {
+   "id": "s10",
+   "text": "Crop the same invoice, and the seller block disappears. Paatram puts the buyer's G S T I N in the seller field. This time, the checksum passes."
+  },
+  {
+   "id": "s11",
+   "text": "But the page shows one G S T I N, for two G S T I N fields. Whose number is it? Review."
+  },
+  {
+   "id": "s12",
+   "text": "We ran Paatram on one hundred seventy-eight test pages. Fourteen hundred twenty-three fields, with blur, skew, crops and planted attacks. Raw Paatram accepts nearly all of them. Sixty-eight are wrong."
+  },
+  {
+   "id": "s13",
+   "text": "Trust Gate still accepts eighty-four percent automatically. Wrong answers that get through: four. From forty-eight per thousand, to under three."
+  },
+  {
+   "id": "s14",
+   "text": "On the public CORD receipt benchmark, with no tuning, silent errors fall from one hundred six to sixteen per thousand."
+  },
+  {
+   "id": "s15",
+   "text": "What still fails: four confident misreads, in fields with no checksum. And our planted attacks never fooled Paatram at all."
+  },
+  {
+   "id": "s16",
+   "text": "A version frozen before the full run scored four point nine per thousand. We report both."
+  },
+  {
+   "id": "s17",
+   "text": "Paatram reads the page. Trust Gate decides what you can trust. Every output is public, and every number re-runs with one command."
+  }
+ ],
+ "bgm": {
+  "mode": "retrieve",
+  "query": "calm minimal electronic underscore, steady pulse, hopeful, 100 bpm, no vocals"
+ }
+}

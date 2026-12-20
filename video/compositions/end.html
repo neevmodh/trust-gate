@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    .en-l { position: absolute; left: 150px; font-size: 104px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; white-space: nowrap; }
+    .en-l .w { display: inline-block; margin-right: 0.22em; }
+    #en-l1 { top: 200px; color: #5B5F66; }
+    #en-l2 { top: 330px; }
+    #en-l2 .g { color: #1E7F43; }
+    #en-links { position: absolute; left: 154px; top: 640px; }
+    #en-links .u { font-family: "JetBrains Mono", monospace; font-size: 40px; margin-bottom: 14px; }
+    #en-links .c { font-size: 30px; color: #5B5F66; font-weight: 700; margin-top: 26px; }
+    #en-mark { position: absolute; left: 1250px; top: 660px; display: inline-block; border: 9px solid #16181D; border-radius: 14px; padding: 16px 34px 10px;
+      font-size: 62px; font-weight: 900; letter-spacing: 0.08em; line-height: 1; color: #16181D; mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="en-l" id="en-l1"><span class="w">Patram</span><span class="w">reads</span><span class="w">the</span><span class="w">page.</span></div>
+    <div class="en-l" id="en-l2"><span class="w">Trust</span><span class="w">Gate</span><span class="w">decides</span><br /><span class="w">what</span><span class="w">you</span><span class="w">can</span><span class="w g">trust.</span></div>
+    <div id="en-links">
+      <div class="u">github.com/neevmodh/trust-gate</div>
+      <div class="u">neevmodh.github.io/trust-gate/demo</div>
+      <div class="c">Patram Innovision Hackathon by BharatGen · Track 3 · Neev Modh</div>
+    </div>
+    <div id="en-mark">TRUST GATE</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const t1 = [0.08, 0.2, 0.32, 0.44], t2 = [2.17, 2.4, 2.87, 3.45, 3.78, 3.98, 4.15];
+      document.querySelectorAll("#en-l1 .w").forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14 }, t1[i]));
+      document.querySelectorAll("#en-l2 .w").forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14 }, t2[i]));
+      tl.fromTo("#en-links .u", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", stagger: 0.25 }, 4.65);
+      tl.fromTo("#en-links .c", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6);
+      tl.fromTo("#en-mark", { scale: 1.8, opacity: 0, rotation: -12 }, { scale: 1, opacity: 0.95, rotation: -6, duration: 0.14, ease: "power4.in" }, 8.35 - 0.14);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

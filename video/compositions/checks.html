@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #ck-strip { position: absolute; left: 0; top: 0; width: 6000px; height: 1080px; }
+    #ck-rail { position: absolute; left: -200px; top: 742px; width: 6400px; height: 6px; background: #16181D; opacity: .85; }
+    .ck-gate { position: absolute; top: 250px; width: 520px; height: 700px; margin-left: -260px; }
+    .ck-gate .lab { font-size: 40px; font-weight: 900; letter-spacing: -0.02em; text-align: center; }
+    .ck-gate .sub { font-size: 28px; color: #5B5F66; text-align: center; margin-top: 8px; }
+    .ck-gate .frame { position: absolute; left: 120px; top: 170px; width: 280px; height: 330px; border: 14px solid #16181D; border-bottom: none;
+      border-radius: 140px 140px 0 0; }
+    .ck-gate .lamp { position: absolute; left: 236px; top: 130px; width: 48px; height: 48px; border-radius: 50%; background: #CFCBC2; border: 5px solid #16181D; }
+    .ck-gate .res { position: absolute; left: 0; top: 548px; width: 520px; text-align: center; font-size: 32px; font-weight: 700; }
+    .ok { color: #1E7F43; } .na { color: #5F6368; } .bad { color: #C46A00; }
+    #ck-token { position: absolute; left: 790px; top: 586px; width: 340px; height: 150px; background: #fff; border-radius: 8px; padding: 18px 24px;
+      box-shadow: 0 14px 30px rgba(0,0,0,.2); border-left: 8px solid #16181D; }
+    #ck-token .f { font-size: 28px; color: #5B5F66; font-weight: 700; }
+    #ck-token .v { font-family: "JetBrains Mono", monospace; font-size: 40px; margin-top: 8px; }
+    .meter { width: 300px; height: 22px; margin: 14px auto 0; background: #fff; border: 3px solid #16181D; border-radius: 12px; position: relative; overflow: hidden; }
+    .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #C46A00; }
+    .meter u { position: absolute; left: 15px; top: -4px; bottom: -4px; width: 3px; background: #16181D; }
+  </style>
+  <div id="root" data-composition-id="checks" data-width="1920" data-height="1080">
+    <div id="ck-strip">
+      <div id="ck-rail"></div>
+      <div class="ck-gate" id="ck-g0" style="left:1500px"><div class="lab">Prompts agree?</div><div class="sub">3 reads, same value</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res ok">✓ 3 of 3 agree</div></div>
+      <div class="ck-gate" id="ck-g1" style="left:2200px"><div class="lab">Checksum</div><div class="sub">Aadhaar: Verhoeff · GSTIN: mod 36</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res na">— none exists for a date</div></div>
+      <div class="ck-gate" id="ck-g2" style="left:2900px"><div class="lab">Cross-field rules</div><div class="sub">taxable + tax = total</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res na">— no rule covers it</div></div>
+      <div class="ck-gate" id="ck-g3" style="left:3600px"><div class="lab">Hidden instructions</div><div class="sub">searched in the transcription</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res ok">✓ none on this page</div></div>
+      <div class="ck-gate" id="ck-g4" style="left:4300px"><div class="lab">Old values</div><div class="sub">“Old GSTIN”, “Previous total”</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res ok">✓ not a superseded line</div></div>
+      <div class="ck-gate" id="ck-g5" style="left:5000px"><div class="lab">Page sharpness</div><div class="sub">vs clean pages of this form</div>
+        <div class="frame"></div><div class="lamp"></div><div class="res bad">✗ 0.1% of a clean page<div class="meter"><i></i><u></u></div></div></div>
+    </div>
+    <div id="ck-token"><div class="f">Date of birth</div><div class="v">26/06/1990</div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ck-strip", { x: 0 }, { x: 0, duration: 0.01 }, 0);
+      tl.fromTo("#ck-token", { y: -340, opacity: 0, rotation: -4 }, { y: 0, opacity: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 0.75);
+      for (let i = 0; i < 6; i++) {
+        tl.fromTo(`#ck-g${i} .res`, { opacity: 0, y: 16 }, { opacity: 0, y: 16, duration: 0.01 }, 0);
+      }
+      tl.fromTo("#ck-g0 .lab, #ck-g0 .sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.2);
+      // [gate, move start, result time, lamp colour]
+      const G = [[0, 2.15, 3.36, "#1E7F43"], [1, 3.85, 6.6, "#8E9297"], [2, 7.15, 9.5, "#8E9297"], [3, 10.35, 12.55, "#1E7F43"], [4, 12.95, 15.55, "#1E7F43"], [5, 15.3, 16.8, "#C46A00"]];
+      G.forEach(([i, mv, res, col]) => {
+        tl.to("#ck-strip", { x: -540 - 700 * i, duration: 0.75, ease: "power2.inOut" }, mv);
+        tl.to(`#ck-g${i} .lamp`, { backgroundColor: col, duration: 0.12 }, res);
+        tl.to(`#ck-g${i} .res`, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, res);
+      });
+      tl.fromTo("#ck-g5 .meter i", { width: 300 }, { width: 2, duration: 0.6, ease: "power3.out" }, 16.8);
+      tl.to("#ck-token", { borderLeftColor: "#C46A00", duration: 0.2 }, 16.8);
+      window.__timelines["checks"] = tl;
+    })();
+  </script>
+</template>

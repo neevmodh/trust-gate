@@ -1,0 +1,94 @@
+{
+  "tts_provider": null,
+  "voice_id": null,
+  "bgm": null,
+  "bgm_pending": false,
+  "bgm_provider": null,
+  "bgm_pid": null,
+  "bgm_log": null,
+  "bgm_mode": null,
+  "bgm_target_duration_s": null,
+  "bgm_seed_duration_s": null,
+  "bgm_loop_count": null,
+  "voices": [],
+  "sfx": [
+    {
+      "id": "fx",
+      "name": "rubber stamp",
+      "file": "assets/sfx/rubber-stamp.wav",
+      "source": "openverse",
+      "duration_s": 1.12,
+      "license": "cc0",
+      "credit": "\"LL-Q1860 (eng)-Flame, not lame-rubber stamp\" by Speaker: Flame, not lame Recorder: Flame, not lame is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/deed.en/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "whoosh",
+      "file": "assets/sfx/whoosh.mp3",
+      "source": "openverse",
+      "duration_s": 3.155,
+      "license": "cc0",
+      "credit": "\"Deep Whoosh #1\" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "swoosh",
+      "file": "assets/sfx/swoosh.mp3",
+      "source": "openverse",
+      "duration_s": 4.613,
+      "license": "cc0",
+      "credit": "\"Swoosh Explosion\" by Electroviolence is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "pop",
+      "file": "assets/sfx/pop.mp3",
+      "source": "openverse",
+      "duration_s": 0.546,
+      "license": "by",
+      "credit": "\"Pop, Low, A (H1).wav\" by InspectorJ is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "riser",
+      "file": "assets/sfx/riser.mp3",
+      "source": "openverse",
+      "duration_s": 2,
+      "license": "cc0",
+      "credit": "\"Riser\" by Rizzard is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "paper slide",
+      "file": "assets/sfx/paper-slide.mp3",
+      "source": "openverse",
+      "duration_s": 1.181,
+      "license": "cc0",
+      "credit": "\"Paper slide\" by Kingofgamers_cz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "fx",
+      "name": "soft tick",
+      "file": "assets/sfx/soft-tick.mp3",
+      "source": "openverse",
+      "duration_s": 0.238,
+      "license": "cc0",
+      "credit": "\"Soft UI Button Click\" by Jummit is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "offset_s": 0,
+      "volume": 0.35
+    }
+  ],
+  "total_duration_s": 0
+}

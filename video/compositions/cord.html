@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #cd-photo { position: absolute; left: 150px; top: 110px; width: 576px; height: 864px; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22); }
+    #cd-photo img { width: 576px; height: 864px; display: block; }
+    #cd-credit { position: absolute; left: 150px; top: 990px; font-size: 22px; color: #5B5F66; }
+    #cd-h { position: absolute; left: 860px; top: 150px; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    #cd-sub { position: absolute; left: 864px; top: 300px; font-size: 32px; font-weight: 700; color: #5B5F66; }
+    .cd-row { position: absolute; left: 860px; width: 960px; }
+    .cd-row .n { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+    .cd-row .bar { height: 76px; border-radius: 6px; transform-origin: 0 50%; }
+    .cd-row .v { position: absolute; top: 52px; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; }
+    #cd-unit { position: absolute; left: 864px; top: 880px; font-size: 30px; color: #5B5F66; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="cord" data-width="1920" data-height="1080">
+    <div id="cd-photo"><img src="assets/img/cord-0037.png" alt="" /></div>
+    <div id="cd-credit" data-layout-ignore>CORD-v2 test receipt · CC BY 4.0</div>
+    <div id="cd-h">Public benchmark:<br />100 real receipts</div>
+    <div id="cd-sub">CORD-v2 test set · nothing tuned on it</div>
+    <div class="cd-row" id="cd-r1" style="top:430px"><div class="n">Raw Patram</div><div class="bar" style="width:720px; background:#C62828"></div><div class="v" id="cd-v1" style="left:744px">106</div></div>
+    <div class="cd-row" id="cd-r2" style="top:640px"><div class="n">Trust Gate</div><div class="bar" style="width:109px; background:#1E7F43"></div><div class="v" id="cd-v2" style="left:133px">16</div></div>
+    <div id="cd-unit">silent errors per 1,000 fields</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cd-photo", { y: 60, opacity: 0, rotation: -5 }, { y: 0, opacity: 1, rotation: -2, duration: 0.8, ease: "expo.out" }, 0.02);
+      tl.fromTo("#cd-credit", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      tl.fromTo("#cd-h", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.8);
+      tl.fromTo("#cd-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
+      tl.fromTo(".cd-row .n, #cd-unit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.2);
+      tl.fromTo("#cd-r1 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 5.4);
+      tl.fromTo("#cd-v1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.55);
+      tl.fromTo("#cd-r2 .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 6.38);
+      tl.fromTo("#cd-v2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.5);
+      window.__timelines["cord"] = tl;
+    })();
+  </script>
+</template>

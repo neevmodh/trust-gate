@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #iv-paper { position: absolute; left: 90px; top: 200px; width: 1240px; height: 660px; overflow: hidden; background: #fff; border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+    #iv-paper img { position: absolute; left: 0; top: -40px; width: 1240px; height: 1754px; }
+    #iv-band { position: absolute; left: 0; top: 308px; width: 1240px; height: 44px; background: rgba(196,106,0,.22); }
+    #iv-cap { position: absolute; left: 90px; top: 92px; font-size: 44px; font-weight: 900; letter-spacing: -0.02em; }
+    #iv-cap span { color: #5B5F66; font-weight: 700; }
+    .iv-card { position: absolute; left: 1380px; width: 470px; padding: 22px 26px; background: #fff; border-radius: 8px; box-shadow: 0 12px 28px rgba(0,0,0,.16); }
+    .iv-card .f { font-size: 28px; color: #5B5F66; font-weight: 700; }
+    .iv-card .m { font-family: "JetBrains Mono", monospace; font-size: 34px; margin: 4px 0 14px; white-space: nowrap; }
+    .iv-card .m b { color: #C62828; } .iv-card .m i { font-style: normal; font-weight: 700; }
+    #iv-big { font-size: 128px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; margin: 6px 0 10px; white-space: nowrap; }
+    #iv-big b { color: #C62828; }
+    .note { font-size: 30px; font-weight: 700; }
+    .stp { display: inline-block; border: 6px solid currentColor; border-radius: 9px; padding: 8px 20px 4px; font-size: 46px; font-weight: 900;
+      letter-spacing: 0.08em; line-height: 1; color: #C46A00; mix-blend-mode: multiply; position: absolute; }
+    #iv-chip { position: absolute; left: 0; top: 0; padding: 6px 12px; background: #16181D; color: #fff; border-radius: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 30px; white-space: nowrap; }
+    .cnt { display: flex; align-items: baseline; gap: 16px; margin-top: 8px; }
+    .cnt .k { font-size: 72px; font-weight: 900; letter-spacing: -0.03em; }
+    .cnt .d { font-size: 28px; font-weight: 700; color: #5B5F66; }
+  </style>
+  <div id="root" data-composition-id="invoice" data-width="1920" data-height="1080">
+    <div id="iv-cap">GST invoice <span id="iv-cap2">· clean scan</span></div>
+    <div id="iv-paper"><img src="assets/img/test-gst_invoice-0042-clean0.png" alt="" /><div id="iv-band"></div></div>
+    <div class="iv-card" id="iv-c1" style="top:170px; padding-bottom:104px">
+      <div class="f">Printed</div><div class="m">33JSKC<i>Q</i>9876Z7ZA</div>
+      <div class="f">Patram read</div><div class="m">33JSKC<b>O</b>9876Z7ZA</div>
+      <div id="iv-big">Q <span style="color:#5B5F66">→</span> <b>O</b></div>
+      <div class="note" id="iv-fail" style="color:#C62828">✗ GSTIN checksum fails</div>
+      <div class="stp" id="iv-st1" style="left:26px; bottom:22px">REVIEW</div>
+    </div>
+    <div class="iv-card" id="iv-c2" style="top:200px">
+      <div class="f">Patram: seller GSTIN</div><div class="m" id="iv-seller" style="min-height:44px">&nbsp;</div>
+      <div class="f">Patram: buyer GSTIN</div><div class="m" style="color:#5B5F66">not found</div>
+      <div class="note" id="iv-ok" style="color:#1E7F43">✓ checksum passes</div>
+      <div class="cnt" id="iv-n1"><div class="k">1</div><div class="d">GSTIN printed on the page</div></div>
+      <div class="cnt" id="iv-n2"><div class="k">2</div><div class="d">GSTIN fields on the form</div></div>
+      <div class="note" id="iv-who" style="margin-top:10px">Whose number is it?</div>
+      <div class="stp" id="iv-st2" style="right:24px; top:60px">REVIEW</div>
+    </div>
+    <div id="iv-chip">33JSKCQ9876Z7ZA</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#iv-paper", { y: 80, opacity: 0, rotation: 1.5 }, { y: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 0.02);
+      tl.fromTo("#iv-cap", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.5);
+      tl.fromTo("#iv-band", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 4.2);
+      tl.fromTo("#iv-c1", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.9);
+      tl.fromTo("#iv-big", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 3.15);
+      tl.fromTo("#iv-fail", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.62);
+      tl.fromTo("#iv-st1", { scale: 1.8, opacity: 0, rotation: -12 }, { scale: 1, opacity: 0.95, rotation: -7, duration: 0.13, ease: "power4.in" }, 7.55 - 0.13);
+      tl.to("#iv-c1", { x: 120, opacity: 0, duration: 0.3, ease: "power3.in" }, 8.3);
+      tl.to("#iv-band", { opacity: 0, duration: 0.3 }, 8.3);
+      // the crop: 15% off every edge, as on the real crop3 page
+      tl.fromTo("#iv-paper", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(223px 186px 0px 186px)", duration: 1.0, ease: "power2.inOut" }, 9.75);
+      tl.to("#iv-cap2", { opacity: 0, duration: 0.2 }, 9.75);
+      tl.set("#iv-cap2", { textContent: "· cropped 15% on every side" }, 10.0);
+      tl.to("#iv-cap2", { opacity: 1, duration: 0.3 }, 10.0);
+      tl.fromTo("#iv-c2", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 11.5);
+      // buyer GSTIN value travels from its row into the seller field
+      tl.fromTo("#iv-chip", { x: 345, y: 506, opacity: 0, scale: 1 }, { x: 345, y: 506, opacity: 1, duration: 0.25 }, 12.4);
+      tl.to("#iv-chip", { x: 1406, y: 252, duration: 0.75, ease: "power3.inOut" }, 12.7);
+      tl.set("#iv-seller", { textContent: "33JSKCQ9876Z7ZA" }, 13.45);
+      tl.to("#iv-chip", { opacity: 0, duration: 0.12 }, 13.45);
+      tl.fromTo("#iv-ok", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 16.26);
+      tl.fromTo("#iv-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 18.85);
+      tl.fromTo("#iv-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 20.84);
+      tl.fromTo("#iv-who", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 22.9);
+      tl.fromTo("#iv-st2", { scale: 1.8, opacity: 0, rotation: -10 }, { scale: 1, opacity: 0.95, rotation: -6, duration: 0.13, ease: "power4.in" }, 23.95 - 0.13);
+      window.__timelines["invoice"] = tl;
+    })();
+  </script>
+</template>

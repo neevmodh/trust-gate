@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #nm-cv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .nm-h { position: absolute; left: 100px; top: 96px; font-size: 76px; font-weight: 900; letter-spacing: -0.035em; white-space: nowrap; }
+    .nm-h .r { color: #C62828; } .nm-h .g { color: #1E7F43; } .nm-h .m { color: #5B5F66; font-weight: 700; }
+    #nm-tags { position: absolute; left: 104px; top: 200px; font-size: 32px; color: #5B5F66; font-weight: 700; }
+    #nm-tags span { display: inline-block; margin-right: 26px; }
+    #nm-tray { position: absolute; left: 1430px; top: 262px; font-size: 34px; font-weight: 900; color: #C46A00; }
+    #nm-stat { position: absolute; left: 1430px; top: 672px; width: 420px; }
+    #nm-stat .big { font-size: 120px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
+    #nm-stat .lab { font-size: 30px; font-weight: 700; color: #5B5F66; margin-top: 6px; }
+    #nm-rate { position: absolute; left: 1430px; top: 868px; width: 420px; font-size: 54px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    #nm-rate .t { font-size: 28px; font-weight: 700; color: #5B5F66; letter-spacing: 0; }
+    #nm-rate .r { color: #C62828; } #nm-rate .g { color: #1E7F43; } #nm-rate .m { color: #5B5F66; font-weight: 700; font-size: 32px; }
+  </style>
+  <div id="root" data-composition-id="numbers" data-width="1920" data-height="1080">
+    <canvas id="nm-cv" width="1920" height="1080"></canvas>
+    <div class="nm-h" id="nm-h1"><span id="nm-pages">0</span> test pages <span class="m">·</span> <span id="nm-fields">0</span> fields</div>
+    <div class="nm-h" id="nm-h2">Raw Patram: <span class="r">68 wrong</span> answers accepted</div>
+    <div class="nm-h" id="nm-h2b">Trust Gate sorts <span class="m">the same 1,423 fields</span></div>
+    <div class="nm-h" id="nm-h3">Trust Gate: <span class="g">4 wrong</span> answers accepted</div>
+    <div id="nm-tags"><span>blur</span><span>skew</span><span>JPEG</span><span>crops</span><span>photocopy</span><span>planted attacks</span></div>
+    <div id="nm-tray">To a person · 229 fields</div>
+    <div id="nm-stat"><div class="big"><span id="nm-pct">0</span>%</div><div class="lab">accepted automatically</div></div>
+    <div id="nm-rate"><div class="t">silent errors per 1,000 fields</div><span class="r">47.8</span> → <span class="g">2.8</span></div>
+  </div>
+  <script>
+    (function () {
+      // one square per real test field: 1,423. Raw: 1,412 accepted, 68 of them wrong.
+      // Gate: 1,194 accepted (4 wrong), 229 to review or abstain (64 of Patram's errors among them).
+      const N = 1423, COLS = 51, CELL = 22, SZ = 16, GX = 100, GY = 300, TX = 1430, TY = 318, TCOLS = 16;
+      let s = 7;
+      const rnd = () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const idx = [...Array(N).keys()];
+      for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      const abst = new Set(idx.slice(0, 11)), red = idx.slice(11, 79), stay = new Set(red.slice(0, 4));
+      const redSet = new Set(red);
+      const review = [...red.slice(4), ...idx.slice(0, 11), ...idx.slice(79, 79 + 154)].sort((a, b) => a - b);
+      const rk = new Map(review.map((v, k) => [v, k]));
+      const st = { fill: 0, ink: 0, red: 0, sort: 0, ring: 0 };
+      const cv = document.getElementById("nm-cv"), cx = cv.getContext("2d");
+      const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      const LIGHT = [207, 203, 194], INK = [43, 46, 53], RED = [198, 40, 40], AMB = [196, 106, 0];
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function draw() {
+        cx.clearRect(0, 0, 1920, 1080);
+        for (let i = 0; i < N; i++) {
+          const row = Math.floor(i / COLS), col = i % COLS;
+          const appear = Math.min(1, Math.max(0, st.fill * 30 - row));
+          if (appear <= 0) continue;
+          let x = GX + col * CELL, y = GY + row * CELL;
+          let c = LIGHT;
+          if (!abst.has(i)) c = mix(LIGHT, INK, st.ink);
+          if (redSet.has(i)) c = mix(c, RED, st.red);
+          if (rk.has(i)) {
+            const k = rk.get(i), p = ease(Math.min(1, Math.max(0, st.sort * 1.5 - (k / review.length) * 0.5)));
+            const tx = TX + (k % TCOLS) * CELL, ty = TY + Math.floor(k / TCOLS) * CELL;
+            x += (tx - x) * p; y += (ty - y) * p; c = mix(c, AMB, p);
+          }
+          cx.globalAlpha = appear;
+          cx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
+          cx.fillRect(x, y, SZ, SZ);
+          if (stay.has(i) && st.ring > 0) {
+            cx.globalAlpha = st.ring; cx.strokeStyle = "#C62828"; cx.lineWidth = 4;
+            cx.beginPath(); cx.arc(x + SZ / 2, y + SZ / 2, 18 + 14 * (1 - st.ring), 0, Math.PI * 2); cx.stroke();
+          }
+        }
+        cx.globalAlpha = 1;
+      }
+      const tl = gsap.timeline({ paused: true, onUpdate: draw });
+      const pages = { v: 0 }, fields = { v: 0 }, pct = { v: 0 };
+      tl.fromTo("#nm-h1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.05);
+      tl.fromTo(pages, { v: 0 }, { v: 178, duration: 1.1, ease: "power2.out", onUpdate: () => (document.getElementById("nm-pages").textContent = Math.round(pages.v)) }, 1.0);
+      tl.fromTo(fields, { v: 0 }, { v: 1423, duration: 1.3, ease: "power2.out", onUpdate: () => (document.getElementById("nm-fields").textContent = Math.round(fields.v).toLocaleString("en-US")) }, 3.9);
+      tl.fromTo(st, { fill: 0 }, { fill: 1, duration: 1.4, ease: "power1.inOut" }, 3.95);
+      tl.fromTo("#nm-tags span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.3 }, 6.1);
+      tl.to(st, { ink: 1, duration: 1.2, ease: "power2.inOut" }, 8.7);
+      tl.to("#nm-h1, #nm-tags", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 10.75);
+      tl.fromTo("#nm-h2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 11.05);
+      tl.to(st, { red: 1, duration: 0.2 }, 11.17);
+      tl.to("#nm-h2", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 12.6);
+      tl.fromTo("#nm-h2b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 12.85);
+      tl.to("#nm-h2b", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 17.9);
+      tl.fromTo("#nm-tray", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.0);
+      tl.to(st, { sort: 1, duration: 1.7, ease: "none" }, 12.9);
+      tl.fromTo("#nm-stat", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.3);
+      tl.fromTo(pct, { v: 0 }, { v: 83.9, duration: 1.3, ease: "power2.out", onUpdate: () => (document.getElementById("nm-pct").textContent = pct.v.toFixed(1)) }, 14.35);
+      tl.fromTo(st, { ring: 0 }, { ring: 1, duration: 0.5, ease: "expo.out" }, 17.9);
+      tl.fromTo("#nm-h3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 18.15);
+      tl.fromTo("#nm-rate", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 18.85);
+      window.__timelines["numbers"] = tl;
+    })();
+  </script>
+</template>

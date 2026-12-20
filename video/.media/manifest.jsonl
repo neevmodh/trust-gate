@@ -1,0 +1,8 @@
+{"id":"bgm_001","type":"bgm","path":"assets/bgm/track.mp3","source":"search","description":"calm minimal electronic underscore, steady pulse, hopeful, 100 bpm, no vocals","duration":38,"provenance":{"provider":"heygen","prompt":"calm minimal electronic underscore, steady pulse, hopeful, 100 bpm, no vocals"}}
+{"id":"sfx_001","type":"sfx","path":"assets/sfx/rubber-stamp.wav","source":"search","description":"rubber stamp","duration":1.1,"provenance":{"provider":"openverse.audio","prompt":"rubber stamp"}}
+{"id":"sfx_002","type":"sfx","path":"assets/sfx/whoosh.mp3","source":"search","description":"whoosh","duration":3.2,"provenance":{"provider":"openverse.audio","prompt":"whoosh"}}
+{"id":"sfx_003","type":"sfx","path":"assets/sfx/swoosh.mp3","source":"search","description":"swoosh","duration":4.6,"provenance":{"provider":"openverse.audio","prompt":"swoosh"}}
+{"id":"sfx_004","type":"sfx","path":"assets/sfx/pop.mp3","source":"search","description":"pop","duration":0.5,"provenance":{"provider":"openverse.audio","prompt":"pop"}}
+{"id":"sfx_005","type":"sfx","path":"assets/sfx/riser.mp3","source":"search","description":"riser","duration":2,"provenance":{"provider":"openverse.audio","prompt":"riser"}}
+{"id":"sfx_006","type":"sfx","path":"assets/sfx/paper-slide.mp3","source":"search","description":"paper slide","duration":1.2,"provenance":{"provider":"openverse.audio","prompt":"paper slide"}}
+{"id":"sfx_007","type":"sfx","path":"assets/sfx/soft-tick.mp3","source":"search","description":"soft tick","duration":0.2,"provenance":{"provider":"openverse.audio","prompt":"soft tick"}}

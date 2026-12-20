@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #E7E4DD; overflow: hidden; font-family: Inter, sans-serif; color: #16181D; }
+    #rd-paper { position: absolute; left: 110px; top: 200px; width: 1240px; height: 750px; overflow: hidden; background: #fff; border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18); transform-origin: 0 0; }
+    #rd-paper img { position: absolute; left: 0; top: -40px; width: 1240px; height: 1754px; }
+    .rd-slip { position: absolute; left: 930px; width: 860px; padding: 18px 26px 20px; background: #fff; border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0,0,0,.18); }
+    .rd-slip .h { font-size: 28px; font-weight: 700; color: #5B5F66; margin-bottom: 10px; }
+    .rd-slip .h em { font-style: normal; color: #16181D; }
+    .rd-slip pre { font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.32; margin: 0; white-space: pre; }
+    .rd-slip pre b { color: #C62828; font-weight: 700; }
+    #rd-ocr { position: absolute; left: 110px; top: 905px; width: 1700px; height: 118px; background: #16181D; color: #F3F1EC; border-radius: 8px;
+      padding: 16px 26px; overflow: hidden; }
+    #rd-ocr .h { font-size: 28px; font-weight: 700; color: #B9BCC2; margin-bottom: 8px; }
+    #rd-ocr .t { font-family: "JetBrains Mono", monospace; font-size: 28px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="reads" data-width="1920" data-height="1080">
+    <div id="rd-paper"><img src="assets/img/test-kyc_form-0001-blur3.png" alt="" /></div>
+    <div class="rd-slip" id="rd-1" style="top:70px"><div class="h">Read 1 · JSON with fixed keys</div><pre>{"full_name": "Fathima Verma",
+ "date_of_birth": "<b>26/06/1990</b>",
+ "aadhaar": "4678 3747 8854", …}</pre></div>
+    <div class="rd-slip" id="rd-2" style="top:340px"><div class="h">Read 2 · <em>Patram's own key-value phrasing</em></div><pre>{"Full name": "Fatima Verma",
+ "Date of birth": "<b>26/06/1990</b>",
+ "Aadhaar number": "4678 3747 8854", …}</pre></div>
+    <div class="rd-slip" id="rd-3" style="top:610px"><div class="h">Read 3 · reworded, keys reversed</div><pre>{"ifsc": "UTSN0TN6XE",
+ "pin": "560042",
+ "mobile": "+91 79474 40000", …}</pre></div>
+    <div id="rd-ocr"><div class="h">Read 4 · full transcription, used to screen the page</div>
+      <div class="t" id="rd-ocr-t" data-layout-ignore>CUSTOMER ACCOUNT OPENING FORM (SPECIMEN) · Know Your Customer Details · &lt;table&gt;&lt;tr&gt;&lt;td&gt;Full name&lt;/td&gt;&lt;td&gt;Fatima Verma&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Date of birth&lt;/td&gt;&lt;td&gt;26/06/1990&lt;/td&gt; …</div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rd-paper", { x: -260, opacity: 0, scale: 0.92, rotation: -2 }, { x: 0, opacity: 1, scale: 0.62, rotation: -1.2, duration: 0.8, ease: "expo.out" }, 0.05);
+      [["#rd-1", 3.0, 0.8], ["#rd-2", 3.3, -0.6], ["#rd-3", 3.62, 0.5]].forEach(([id, t, r]) => {
+        tl.fromTo(id, { x: -520, y: 120, scale: 0.55, opacity: 0, rotation: -6 }, { x: 0, y: 0, scale: 1, opacity: 1, rotation: r, duration: 0.7, ease: "expo.out" }, t);
+      });
+      tl.fromTo("#rd-2 em", { backgroundColor: "rgba(196,106,0,0)" }, { backgroundColor: "rgba(196,106,0,0.22)", duration: 0.3 }, 5.15);
+      tl.fromTo("#rd-ocr", { clipPath: "inset(0 100% 0 0 round 8px)" }, { clipPath: "inset(0 0% 0 0 round 8px)", duration: 0.7, ease: "power3.out" }, 5.95);
+      window.__timelines["reads"] = tl;
+    })();
+  </script>
+</template>
