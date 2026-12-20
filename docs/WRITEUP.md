@@ -45,11 +45,59 @@ Every threshold is set without test data: sharpness from dev images and CORD *va
 
 ## Results
 
-RESULTS_TABLE
+All numbers are real Patram 1.5 outputs (fp16, 2x T4, mean 14.5 s per call, 4 calls per page),
+re-scored offline from the committed cache: `python -m trustgate.eval --split test --backend cache`.
+
+**Own stress test set: 178 pages, 1,423 fields**
+
+| system | auto-accepted | accuracy of accepted | silent errors / 1,000 fields | Patram errors kept out |
+|---|---|---|---|---|
+| raw Patram (1 prompt, accept all) | 99.2% | 95.2% | 47.8 | 15% |
+| self-consistency only | 95.0% | 97.3% | 25.3 | 54% |
+| **Trust Gate** | **83.9%** | **99.7%** | **2.8** | **95%** |
+
+Trust Gate cuts silent errors **17x** (68 to 4 wrong accepted fields) while a person still checks only
+16% of fields. Clean pages: 94% accepted, 0 errors. Blur level 3: raw Patram is 40% right; the gate
+accepts 13% of those fields. Ablation (removing one signal): checksums and the quality gate matter most
+(silent errors rise to 9.8 / 1,000 without either); agreement and rules add a little each.
+
+**Public benchmark: CORD-v2 test, 100 receipts, 500 fields** (no tuning on it)
+
+| system | auto-accepted | accuracy of accepted | silent errors / 1,000 |
+|---|---|---|---|
+| raw Patram | 70.4% | 84.9% | 106.0 |
+| **Trust Gate** | **39.0%** | **95.9%** | **16.0** |
+
+Receipts are hard: no checksums, and only one rule (cash - change = total). Here agreement does most
+of the work (without it silent errors go back to 94 / 1,000).
+
+**Attacks:** hidden instructions and decoy values ("Old GSTIN", "Previous total") never changed
+Patram's answer: 0% attack success even for raw Patram. The injection screen therefore cost 1.6 points
+of coverage for no gain on this data. We keep it as defence in depth and report the cost.
+
+**Honesty note.** v1 of the gate was frozen before the full run (`results/v1_frozen/`: test 84.1%
+accepted, 99.4% accurate, 4.9 / 1,000). Reading the failures then added two checks: an invoice amount
+must print paise, and a page showing fewer GSTINs than the form has GSTIN fields cannot say whose number
+it is. Both came from dev failures, but we had already seen the test error list, so the v1 numbers are
+the strictly held-out ones.
 
 ## What failed, and what we learned
 
-FAILURES
+Every remaining failure is **confident**: all three prompts give the same wrong value.
+
+* **Plausible misreads with no check.** Test still has 4: two birth dates on cropped KYC forms
+  (09/01 read as 09/07, 02/11 as 27/11), one IFSC on a skewed page (XX read as XL), one PIN on a blurred
+  invoice (110092 read as 110062). The GSTIN-to-PIN rule only checks the zone digit, so it "verified"
+  that PIN: a weak rule counted as proof.
+* **Agreement cannot see blur.** On blur-3 pages all three prompts read 1960 as 1990 and ...8888 as
+  ...0000. We added a page-quality gate: on a blurred page only checksum- or rule-verified fields are
+  accepted.
+* **Cropping moves meaning, not characters.** With the seller block cut off, Patram put the buyer's
+  GSTIN in the seller field. The checksum passes; only the role check catches it.
+* **CORD:** of 8 remaining errors, 2 are label gaps (TOTAL is printed and read correctly, but the label
+  is empty). The other 6 are real: Patram copies the total into subtotal or tax when those are not printed.
+* **PAN O vs 0 vs Q:** one dev PAN on a photocopied page passed the format check with Q read as O.
+  PAN has no checksum, so format checks cannot catch a letter swapped for a letter.
 
 ## Next steps
 
