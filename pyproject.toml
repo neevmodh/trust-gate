@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustgate"
+version = "0.1.0"
+description = "Per-field accept/review/abstain gate for Patram 1.5 document extraction"
+requires-python = ">=3.10"
+dependencies = ["pillow", "numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+model = ["torch", "transformers==4.57.6", "accelerate", "einops", "huggingface_hub"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
