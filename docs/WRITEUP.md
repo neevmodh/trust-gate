@@ -25,6 +25,7 @@ Patram 1.5 reads the page. Trust Gate gives each extracted field one status:
 | Decoy screen: value printed on an "old / previous / cancelled" line | right-looking wrong value | 0 |
 | Patram's abstention ("does not contain", null) | fields Patram itself doubts | 0 |
 | Page sharpness, relative to clean pages of the same type | blurred or washed-out pages | 0 |
+| Role and precision: fewer GSTINs on the page than GSTIN fields; amounts without paise | crop moved or cut a value | 0 |
 
 A field that fails a checksum, a rule, the injection or decoy screen is never accepted. On a
 low-quality page only fields with an independent check (checksum or passing rule) are accepted.
@@ -33,9 +34,9 @@ Every threshold is set without test data: sharpness from dev images and CORD *va
 ## Evaluation
 
 * **Own stress set:** synthetic GST invoices, marksheets and KYC forms with exact ground truth and
-  fake, checksum-valid IDs. Each page clean and with blur, skew, JPEG, low contrast, photocopy or
-  crop at three severities. A quarter carry an attack: hidden instruction or decoy value.
-  Dev and test use different seeds.
+  fake, checksum-valid IDs; each page clean plus two damaged copies (blur, skew, JPEG, low contrast,
+  photocopy or crop, severity 1-3); a quarter carry a hidden instruction or decoy value.
+  Dev 88 pages (tuning only), test 178 pages (different seed).
 * **Public benchmark:** CORD-v2 test receipts (CC-BY-4.0), evaluation only. Fields absent from a
   receipt must be abstained.
 * **Baselines:** raw Patram (one prompt, accept every answer) and self-consistency only; plus an
@@ -55,6 +56,8 @@ re-scored offline from the committed cache: `python -m trustgate.eval --split te
 | raw Patram (1 prompt, accept all) | 99.2% | 95.2% | 47.8 | 15% |
 | self-consistency only | 95.0% | 97.3% | 25.3 | 54% |
 | **Trust Gate** | **83.9%** | **99.7%** | **2.8** | **95%** |
+
+![risk vs coverage](figures/risk_coverage_test.png)
 
 Trust Gate cuts silent errors **17x** (68 to 4 wrong accepted fields) while a person still checks only
 16% of fields. Clean pages: 94% accepted, 0 errors. Blur level 3: raw Patram is 40% right; the gate

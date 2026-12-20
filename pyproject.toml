@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["pillow", "numpy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "matplotlib"]
+dev = ["pytest", "matplotlib", "markdown"]
 model = ["torch", "transformers==4.57.6", "accelerate", "einops", "huggingface_hub"]
 
 [tool.setuptools.packages.find]
