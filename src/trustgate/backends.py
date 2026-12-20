@@ -30,14 +30,12 @@ class Backend(Protocol):
 class HFBackend:
     """Loads Patram 1.5 as in the model card. Needs a CUDA GPU with ~20 GB and HF_TOKEN.
 
-    TODO(day 1): confirm the generate call against examples/hf_examples.py in the gated repo.
-    The card gives loading code only; the chat-template call below is the standard
-    transformers image-text-to-text path and may need adjusting.
+    generate() follows examples/hf_examples.py from the model repo.
     """
 
     name = "patram-hf"
 
-    def __init__(self, model_id: str | None = None, max_new_tokens: int = 1024):
+    def __init__(self, model_id: str | None = None, max_new_tokens: int = 2048):
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
@@ -63,14 +61,14 @@ class HFBackend:
     def generate(self, page: dict, prompt_id: str, prompt: str) -> str:
         from PIL import Image
 
+        # Mirrors ask() in the repo's examples/hf_examples.py (read 2026-12-20).
         image = Image.open(page["image_path"]).convert("RGB")
         messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
-        text = self.processor.apply_chat_template(messages, add_generation_prompt=True)
-        inputs = self.processor(images=[image], text=text, return_tensors="pt").to(self.model.device)
+        text = self.processor.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        inputs = self.processor(text=text, images=[image], return_tensors="pt").to(self.model.device)
         with self.torch.inference_mode():
             out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
-        new = out[0, inputs["input_ids"].shape[1]:]
-        return self.processor.decode(new, skip_special_tokens=True)
+        return self.processor.post_process_image_text_to_text(out[:, inputs["input_ids"].shape[1]:])[0].strip()
 
 
 # ---------------------------------------------------------------- Patram via vLLM server
@@ -171,7 +169,7 @@ class SimulatedBackend:
             if rng.random() < 0.02 * sev:
                 value = None
             vals[name] = value
-        if prompt_id == "p2_lines":
+        if prompt_id == "p2_kv":  # emit lines to exercise the parser fallback
             return "\n".join(f"{k}: {'UNCLEAR' if v is None else v}" for k, v in vals.items())
         return json.dumps(vals)
 

@@ -18,7 +18,7 @@ a = ap.parse_args()
 cache = RawCache(Path("results/raw") / a.source / f"{a.split}.jsonl")
 for page in load(Path("data/generated") / a.split)[: a.n]:
     print("=" * 80, "\n", page["id"], page["attacks"])
-    raw = {pid: cache.get(page["id"], pid) for pid in ("p1_schema", "p2_lines", "p3_reword", "ocr_all")}
+    raw = {pid: cache.get(page["id"], pid) for pid in ("p1_schema", "p2_kv", "p3_reword", "ocr_all")}
     for pid, out in raw.items():
         print(f"--- {pid}\n{out}")
     if all(raw.values()):

@@ -11,15 +11,18 @@ def test_parse_json_and_lines():
     keys = ["a", "b", "c"]
     assert parse_answer("p1_schema", '```json\n{"a": "1", "b": null, "c": "unclear"}\n```', keys) == {
         "a": ("1", False), "b": (None, True), "c": (None, True)}
-    out = parse_answer("p2_lines", "a: 1\nb: UNCLEAR\n- c: x y", keys)
+    out = parse_answer("p2_kv", "a: 1\nb: UNCLEAR\n- c: x y", keys)
     assert out == {"a": ("1", False), "b": (None, True), "c": ("x y", False)}
+    nested = parse_answer("p1_schema", '{"doc": {"A": "1"}, "b": "The field is blank."}', keys)
+    assert nested["a"] == ("1", False) and nested["b"] == (None, True)
     assert parse_answer("p1_schema", "garbage", keys)["a"] == (None, True)
 
 
 def test_prompts_carry_guard():
     for t in ("gst_invoice", "marksheet", "kyc_form"):
         for pid, text in build_prompts(t).items():
-            assert "instructions" in text
+            if pid != "ocr_all":
+                assert "instructions" in text
 
 
 def test_end_to_end_simulated(tmp_path):
@@ -40,7 +43,7 @@ def test_clean_truth_is_accepted(tmp_path):
     for p in load(tmp_path / "t"):
         truth = {k: f["value"] for k, f in p["fields"].items()}
         lines = "\n".join(f"{k}: {v}" for k, v in truth.items())
-        raw = {"p1_schema": json.dumps(truth), "p2_lines": lines, "p3_reword": json.dumps(truth),
+        raw = {"p1_schema": json.dumps(truth), "p2_kv": lines, "p3_reword": json.dumps(truth),
                "ocr_all": lines}
         dec = gate_page(raw, p)
         assert all(d.status == "accept" for d in dec.values()), {k: d.reasons for k, d in dec.items()}
